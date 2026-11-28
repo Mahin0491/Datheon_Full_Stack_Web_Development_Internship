@@ -49,6 +49,8 @@ function handleQueryReason() {
     showAlert('Access denied: Authenticated user is not authorized in public.admin_users.', 'error');
   } else if (reason === 'logged_out') {
     showAlert('You have been securely signed out.', 'success');
+  } else if (reason === 'login_required') {
+    showAlert('Please sign in with your administrator credentials to access the dashboard.', 'info');
   }
 }
 

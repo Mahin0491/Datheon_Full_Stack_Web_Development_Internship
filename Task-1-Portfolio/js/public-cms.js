@@ -157,13 +157,20 @@ function hydrateProfile(profile) {
   if (photoEl && profile.profile_image_path) {
     const resolved = resolvePublicStorageUrl(STORAGE_BUCKETS.MEDIA, profile.profile_image_path);
     if (resolved) {
+      photoEl.addEventListener(
+        'error',
+        () => {
+          photoEl.src = 'assets/profile-placeholder.svg';
+        },
+        { once: true }
+      );
       photoEl.src = resolved;
       photoEl.alt = `${profile.full_name || 'Profile'} photo`;
     }
   }
 
   // Resume CTA button
-  const resumeBtn = document.querySelector('.hero-actions .btn-secondary');
+  const resumeBtn = document.getElementById('hero-resume-btn') || document.querySelector('.hero-actions .btn-secondary');
   if (resumeBtn) {
     const resumeUrl = resolvePublicStorageUrl(STORAGE_BUCKETS.RESUME, profile.resume_file_path);
     if (resumeUrl) {
@@ -171,7 +178,7 @@ function hydrateProfile(profile) {
       resumeBtn.setAttribute('rel', 'noopener noreferrer');
       resumeBtn.classList.remove('hidden');
     } else {
-      // Hide broken static link when DB explicitly specifies no resume uploaded yet
+      // Hide button cleanly when DB specifies no resume uploaded yet
       resumeBtn.classList.add('hidden');
     }
   }
@@ -180,10 +187,16 @@ function hydrateProfile(profile) {
   if (profile.about_description) {
     const aboutTextEl = document.querySelector('#about .about-text');
     if (aboutTextEl) {
-      const paragraphs = profile.about_description
+      let paragraphs = profile.about_description
         .split(/\n+/)
         .map(p => p.trim())
         .filter(Boolean);
+      if (paragraphs.length === 1) {
+        const sentences = paragraphs[0].match(/[^.!?]+[.!?]+(?:\s|$)/g);
+        if (sentences && sentences.length > 1) {
+          paragraphs = [sentences[0].trim(), sentences.slice(1).join(' ').trim()].filter(Boolean);
+        }
+      }
       if (paragraphs.length > 0) {
         const link = aboutTextEl.querySelector('.text-link');
         const nodes = paragraphs.map((txt, idx) =>
@@ -201,7 +214,7 @@ function hydrateProfile(profile) {
     if (profile.email && EMAIL_REGEX.test(profile.email.trim())) {
       emailCta.href = `mailto:${profile.email.trim()}`;
       emailCta.classList.remove('hidden');
-    } else if (profile.email === null) {
+    } else {
       emailCta.classList.add('hidden');
     }
   }
@@ -497,6 +510,17 @@ function hydrateContactInfo(items) {
     )
   );
   listEl.classList.remove('hidden');
+
+  const emailCta = document.getElementById('contact-email-cta');
+  if (emailCta && emailCta.classList.contains('hidden')) {
+    const emailRow = validItems.find(
+      item => item.contact_type === 'email' && EMAIL_REGEX.test(item.value.trim())
+    );
+    if (emailRow) {
+      emailCta.href = `mailto:${emailRow.value.trim()}`;
+      emailCta.classList.remove('hidden');
+    }
+  }
 }
 
 function wirePublicContactForm(supabase, enabled) {
@@ -552,8 +576,13 @@ function wirePublicContactForm(supabase, enabled) {
     }
 
     submitBtn.disabled = true;
-    const origText = submitBtn.textContent;
-    submitBtn.textContent = 'Sending...';
+    const submitLabelEl = submitBtn.querySelector('.btn-label');
+    const origText = submitLabelEl ? submitLabelEl.textContent : submitBtn.textContent;
+    if (submitLabelEl) {
+      submitLabelEl.textContent = 'Sending...';
+    } else {
+      submitBtn.textContent = 'Sending...';
+    }
 
     try {
       // IMPORTANT: Do NOT chain .select() — anon has INSERT grant only (no SELECT)
@@ -574,7 +603,11 @@ function wirePublicContactForm(supabase, enabled) {
       showStatus('Could not send your message right now. Please try again later or email directly.', 'error');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = origText;
+      if (submitLabelEl) {
+        submitLabelEl.textContent = origText;
+      } else {
+        submitBtn.textContent = origText;
+      }
     }
   });
 }

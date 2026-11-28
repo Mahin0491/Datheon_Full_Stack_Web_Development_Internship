@@ -1022,12 +1022,21 @@ button {
 
   .hero-visual {
     order: 0;
-    min-height: 330px;
+    min-height: 365px;
+    padding-top: 26px;
+    padding-bottom: 36px;
     margin-bottom: 25px;
+    overflow: clip;
   }
 
   .photo-frame {
-    width: 205px;
+    width: 190px;
+  }
+
+  .photo-label {
+    bottom: 14px;
+    padding: 6px 11px;
+    font-size: 0.66rem;
   }
 
   .photo-glow {
@@ -1036,23 +1045,25 @@ button {
   }
 
   .orbit-one {
-    width: 300px;
-    height: 190px;
+    width: 265px;
+    height: 170px;
   }
 
   .orbit-two {
-    width: 330px;
-    height: 230px;
+    width: 280px;
+    height: 190px;
   }
 
   .card-code {
     left: 0;
-    top: 12%;
+    top: 0;
+    padding: 9px 12px;
   }
 
   .card-location {
     right: 0;
-    bottom: 10%;
+    bottom: 0;
+    padding: 9px 12px;
   }
 
   .hero h1 {

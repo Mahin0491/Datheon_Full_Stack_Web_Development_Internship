@@ -72,19 +72,19 @@ const projectDetails = {
   buildwise: {
     type: "WEB PLATFORM",
     title: "BuildWise",
-    description: "A three-tier construction marketplace and parametric cost estimation platform concept for Bangladesh. The planned ecosystem connects customers, developers, and construction services while helping users estimate project costs. Add verified feature details and your exact contribution before publishing.",
+    description: "A three-tier construction marketplace and parametric cost estimation platform concept for Bangladesh. The planned ecosystem connects customers, developers, and construction services while helping users estimate project costs.",
     tags: ["React", "Django REST Framework", "MySQL", "REST API"]
   },
   uniclubs: {
     type: "MANAGEMENT SYSTEM",
     title: "UniClubs",
-    description: "A university club management system designed to support club operations, membership workflows, and role-based administration. Add screenshots, repository links, and a clear summary of the modules you personally implemented.",
+    description: "A university club management system designed to support club operations, membership workflows, and role-based administration.",
     tags: ["Flutter", "Node.js", "Express", "MySQL", "JWT"]
   },
   orbitshift: {
     type: "HACKATHON PROJECT",
     title: "Orbit Shift: Deep Space Operator",
-    description: "A browser-based deep-space mission simulator created with Team SpaceOut for NASA Space Apps Challenge. Players manage mission resources and make decisions during a simulated journey. Add the final demo and submission links.",
+    description: "A browser-based deep-space mission simulator created with Team SpaceOut for NASA Space Apps Challenge. Players manage mission resources and make decisions during a simulated journey.",
     tags: ["JavaScript", "Browser simulation", "Team collaboration"]
   }
 };

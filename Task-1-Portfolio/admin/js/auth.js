@@ -166,9 +166,8 @@ export async function getAuthorizedAdminSession() {
 export async function requireAdminAuth(loginUrl = './index.html') {
   const status = await getAuthorizedAdminSession();
   if (!status.authorized) {
-    const query = status.reason && status.reason !== 'no_session'
-      ? `?reason=${encodeURIComponent(status.reason)}`
-      : '';
+    const reason = status.reason === 'no_session' ? 'login_required' : status.reason;
+    const query = reason ? `?reason=${encodeURIComponent(reason)}` : '';
     window.location.replace(`${loginUrl}${query}`);
     return null;
   }
