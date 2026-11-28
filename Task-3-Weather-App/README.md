@@ -4,6 +4,8 @@
 
 A responsive, real-time weather dashboard and 5-day forecast application built with semantic HTML5, modern CSS3, ES6+ JavaScript, and a zero-dependency Node.js / Vercel serverless proxy for the **OpenWeatherMap API**.
 
+**Live Demo:** [https://mahin-weather-app.vercel.app/](https://mahin-weather-app.vercel.app/)
+
 ---
 
 ## Features
@@ -137,7 +139,6 @@ npm test
 
 ---
 
-## Demo & Preview
+## Live Demo
 
-- **Live Demo:** Pending
-- **Screenshots:** *Add desktop (`1440px`) and mobile (`375px`) preview captures in a `docs/` folder after deployment*
+- **Production URL:** [https://mahin-weather-app.vercel.app/](https://mahin-weather-app.vercel.app/)

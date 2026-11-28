@@ -8,7 +8,7 @@ A collection of 3 full-stack web development projects completed as part of the *
 |---|---|---|---|
 | Task 1 | Personal Developer Portfolio | Responsive developer portfolio with interactive features and Supabase Admin CMS | Completed |
 | Task 2 | Coming Soon | Project details will be added | Pending |
-| Task 3 | [Weather Forecast App (SkyPulse)](Task-3-Weather-App/README.md) | Real-time weather telemetry, 24h & 5-day forecast app built with HTML5, CSS3, ES6+ JavaScript, Node.js/Vercel proxy, and OpenWeatherMap API (Live Demo: Pending) | Completed |
+| Task 3 | [Weather Forecast App (SkyPulse)](Task-3-Weather-App/README.md) | Real-time weather telemetry, 24h & 5-day forecast app built with HTML5, CSS3, ES6+ JavaScript, Node.js/Vercel proxy, and OpenWeatherMap API — [Live Demo](https://mahin-weather-app.vercel.app/) | Completed |
 
 ## 🛠️ Technologies
 
