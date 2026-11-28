@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-Time Weather Forecast and Climate Telemetry Dashboard powered by OpenWeatherMap API.">
+  <meta name="theme-color" content="#0b1222">
+  <title>SkyPulse | Weather Forecast &amp; Climate Telemetry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body data-weather="clear-day">
+  <a class="skip-link" href="#main-content">Skip to weather dashboard</a>
+
+  <div class="ambient-backdrop" aria-hidden="true">
+    <span class="ambient-orb orb-primary"></span>
+    <span class="ambient-orb orb-secondary"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <a href="#top" id="top" class="brand" aria-label="SkyPulse home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>SkyPulse</strong>
+            <small>Climate Telemetry</small>
+          </span>
+        </a>
+        <span class="task-badge">OpenWeatherMap Live</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" class="unit-btn is-active" data-unit="metric" aria-pressed="true">°C</button>
+          <button type="button" class="unit-btn" data-unit="imperial" aria-pressed="false">°F</button>
+        </div>
+        <button type="button" id="api-status-btn" class="status-pill" aria-expanded="false" aria-controls="setup-drawer">
+          <span class="status-indicator" id="status-indicator"></span>
+          <span id="status-label">Checking API...</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="search-section" aria-label="City weather search">
+      <form id="search-form" class="search-form" role="search" novalidate>
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <label for="city-input" class="sr-only">Search city name</label>
+          <input
+            type="search"
+            id="city-input"
+            name="city"
+            class="search-input"
+            placeholder="Search any global city (e.g., Dhaka, London, Tokyo)..."
+            autocomplete="off"
+            maxlength="120"
+            aria-autocomplete="list"
+            aria-controls="suggestions-list"
+            aria-expanded="false"
+          >
+          <ul id="suggestions-list" class="suggestions-list hidden" role="listbox" aria-label="Matching cities"></ul>
+        </div>
+
+        <div class="search-buttons">
+          <button type="submit" id="search-btn" class="btn btn-primary">
+            <span>Search</span>
+          </button>
+          <button type="button" id="locate-btn" class="btn btn-secondary" title="Use my current location" aria-label="Use my current location">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <span class="btn-text-desktop">Locate</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="quick-cities-bar" aria-label="Quick and recent cities">
+        <span class="quick-label" id="quick-cities-heading">Explore:</span>
+        <div class="city-chips" id="city-chips" role="list"></div>
+        <button type="button" id="clear-recent-btn" class="clear-recent-btn hidden">Clear recent</button>
+      </div>
+    </section>
+
+    <section id="setup-drawer" class="setup-drawer hidden" aria-label="API configuration guide">
+      <div class="setup-card">
+        <div class="setup-header">
+          <div>
+            <p class="eyebrow">SECURE API CONFIGURATION</p>
+            <h2>Connect OpenWeatherMap API</h2>
+          </div>
+          <button type="button" id="close-setup-btn" class="icon-close-btn" aria-label="Close setup panel">×</button>
+        </div>
+        <p class="setup-copy" id="setup-description">
+          API keys stay protected on the server side via <code>.env</code> and are never exposed in client code or committed to GitHub.
+        </p>
+        <ol class="setup-steps">
+          <li>Copy <code>.env.example</code> to <code>.env</code> inside the project folder.</li>
+          <li>Add <code>OPENWEATHER_API_KEY=your_api_key</code> from OpenWeatherMap.</li>
+          <li>Run <code>npm start</code> and open <code>http://localhost:3000</code>.</li>
+        </ol>
+
+        <form id="session-key-form" class="session-key-form" novalidate>
+          <label for="session-key-input" class="session-key-label">
+            Optional temporary key for this browser tab only (<code>sessionStorage</code>):
+          </label>
+          <div class="session-key-row">
+            <input
+              type="password"
+              id="session-key-input"
+              class="session-key-input"
+              placeholder="Paste OpenWeatherMap key for temporary local preview..."
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary">Use Session Key</button>
+            <button type="button" id="clear-session-key-btn" class="btn btn-secondary hidden">Clear</button>
+          </div>
+          <p class="session-key-note">Stored strictly in <code>sessionStorage</code> (cleared automatically when this tab closes).</p>
+        </form>
+      </div>
+    </section>
+
+    <main id="main-content" class="main-content">
+      <div id="error-banner" class="error-banner hidden" role="alert" aria-live="assertive">
+        <div class="error-icon" aria-hidden="true">!</div>
+        <div class="error-content">
+          <strong id="error-title">Unable to fetch weather</strong>
+          <p id="error-message"></p>
+        </div>
+        <div class="error-actions">
+          <button type="button" id="retry-btn" class="btn btn-secondary btn-sm">Retry</button>
+          <button type="button" id="dismiss-error-btn" class="icon-close-btn" aria-label="Dismiss error">×</button>
+        </div>
+      </div>
+
+      <div id="loading-overlay" class="loading-banner hidden" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text">Fetching live climate telemetry...</span>
+      </div>
+
+      <section id="welcome-state" class="welcome-card" aria-label="Get started">
+        <div class="welcome-icon" id="welcome-icon" aria-hidden="true"></div>
+        <h1>Real-Time Weather &amp; Climate Telemetry</h1>
+        <p id="welcome-copy">
+          Search any city worldwide or use your device coordinates to view live atmospheric conditions, hourly trends, and a 5-day forecast.
+        </p>
+        <div class="welcome-actions">
+          <button type="button" class="btn btn-primary" data-sample-city="Dhaka">Load Dhaka</button>
+          <button type="button" class="btn btn-secondary" data-sample-city="London">Load London</button>
+          <button type="button" class="btn btn-secondary" data-sample-city="Tokyo">Load Tokyo</button>
+        </div>
+      </section>
+
+      <div id="weather-dashboard" class="dashboard-content hidden" aria-live="polite">
+        <section class="hero-telemetry card" aria-label="Current weather">
+          <div class="hero-main">
+            <div class="location-meta">
+              <div class="location-title-row">
+                <h1 id="city-name">--</h1>
+                <span id="country-badge" class="country-badge">--</span>
+                <span id="day-night-pill" class="phase-pill">Daytime</span>
+              </div>
+              <p id="local-datetime" class="local-datetime">--</p>
+              <p id="coords-label" class="coords-label">--</p>
+            </div>
+
+            <div class="current-reading">
+              <div id="current-icon" class="current-icon" aria-hidden="true"></div>
+              <div class="temp-stack">
+                <div id="current-temp" class="current-temp">--°</div>
+                <p id="condition-desc" class="condition-desc">--</p>
+                <div class="temp-pills">
+                  <span id="feels-like-pill" class="mini-pill">Feels like --</span>
+                  <span id="high-low-pill" class="mini-pill">H -- · L --</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-grid" aria-label="Detailed atmospheric metrics">
+            <article class="metric-card">
+              <div class="metric-head">
+                <span class="metric-label">Humidity</span>
+                <span class="metric-tag" id="humidity-insight">--</span>
+              </div>
+              <strong class="metric-value" id="humidity-value">--%</strong>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill" id="humidity-bar"></span>
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-head">
+                <span class="metric-label">Wind</span>
+                <span class="metric-tag" id="wind-dir-label">--</span>
+              </div>
+              <div class="wind-value-row">
+                <strong class="metric-value" id="wind-speed-value">--</strong>
+                <span class="compass-arrow" id="wind-compass-arrow" aria-hidden="true">↑</span>
+              </div>
+              <p class="metric-sub" id="wind-secondary">--</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-head">
+                <span class="metric-label">Pressure</span>
+                <span class="metric-tag">Barometric</span>
+              </div>
+              <strong class="metric-value" id="pressure-value">-- hPa</strong>
+              <p class="metric-sub" id="pressure-insight">--</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-head">
+                <span class="metric-label">Visibility</span>
+                <span class="metric-tag">Optical</span>
+              </div>
+              <strong class="metric-value" id="visibility-value">--</strong>
+              <p class="metric-sub" id="visibility-insight">--</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-head">
+                <span class="metric-label">Cloud Cover</span>
+                <span class="metric-tag">Sky Index</span>
+              </div>
+              <strong class="metric-value" id="clouds-value">--%</strong>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill clouds-fill" id="clouds-bar"></span>
+              </div>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-head">
+                <span class="metric-label">Sun Cycle</span>
+                <span class="metric-tag" id="daylight-status">--</span>
+              </div>
+              <div class="sun-times">
+                <span>Rise <strong id="sunrise-time">--</strong></span>
+                <span>Set <strong id="sunset-time">--</strong></span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill sun-fill" id="daylight-bar"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card forecast-section" aria-label="24-hour forecast">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">NEXT 24 HOURS</p>
+              <h2>3-Hour Interval Trajectory</h2>
+            </div>
+            <span class="section-meta" id="hourly-meta">OpenWeatherMap 3h steps</span>
+          </div>
+
+          <div class="sparkline-wrap" id="hourly-sparkline-wrap" aria-hidden="true"></div>
+          <div class="hourly-strip" id="hourly-strip" role="list"></div>
+        </section>
+
+        <section class="card forecast-section" aria-label="5-day forecast">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">EXTENDED OUTLOOK</p>
+              <h2>5-Day Temperature Forecast</h2>
+            </div>
+            <span class="section-meta">Local-date aggregated min / max</span>
+          </div>
+
+          <div class="daily-grid" id="daily-grid" role="list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>SkyPulse Climate Telemetry · DATHEON Internship Task 3 · Powered by OpenWeatherMap</p>
+      <p id="last-updated-label" class="last-updated">Waiting for first observation</p>
+    </footer>
+  </div>
+</body>
+</html>

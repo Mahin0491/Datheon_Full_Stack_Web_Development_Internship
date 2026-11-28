@@ -8,13 +8,15 @@ A collection of 3 full-stack web development projects completed as part of the *
 |---|---|---|---|
 | Task 1 | Personal Developer Portfolio | Responsive developer portfolio with interactive features and Supabase Admin CMS | Completed |
 | Task 2 | Coming Soon | Project details will be added | Pending |
-| Task 3 | Coming Soon | Project details will be added | Pending |
+| Task 3 | [Weather Forecast App (SkyPulse)](Task-3-Weather-App/README.md) | Real-time weather telemetry, 24h & 5-day forecast app built with HTML5, CSS3, ES6+ JavaScript, Node.js/Vercel proxy, and OpenWeatherMap API (Live Demo: Pending) | Completed |
 
 ## 🛠️ Technologies
 
 - HTML5
 - CSS3
-- JavaScript
+- JavaScript (ES6+)
+- Node.js & Vercel Serverless Functions
+- OpenWeatherMap API
 - Supabase
 - Git & GitHub
 
@@ -36,7 +38,7 @@ A collection of 3 full-stack web development projects completed as part of the *
 Datheon_Full_Stack_Web_Development_Internship/
 ├── Task-1-Portfolio/
 ├── Task-2/
-├── Task-3/
+├── Task-3-Weather-App/
 └── README.md
 ```
 
