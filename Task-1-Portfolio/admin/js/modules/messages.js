@@ -102,7 +102,7 @@ export async function renderMessagesSection(container, ctx) {
     const body = el('div', { className: 'message-detail-body' }, msg.message);
 
     const replyMailto = `mailto:${encodeURIComponent(msg.sender_email)}?subject=${encodeURIComponent(
-      msg.subject ? `Re: ${msg.subject}` : 'Re: Portfolio Contact'
+      msg.subject ? `Re: ${msg.subject}` : 'Re: SIH_MAHIN Contact'
     )}`;
 
     const toggleBtn = el('button', {
