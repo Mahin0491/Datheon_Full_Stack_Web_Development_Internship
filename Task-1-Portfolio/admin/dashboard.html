@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080b14">
+  <title>Admin Dashboard | Mahin Portfolio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Auth Gate Spinner shown until session + admin_users check passes -->
+  <div id="auth-gate" class="auth-loading-screen" role="status" aria-live="polite">
+    <div id="protocol-warning-dash" class="alert alert-warning hidden" style="max-width: 480px; margin: 16px;">
+      <strong>Local HTTP Server Required:</strong> Please serve the project over <code>http://localhost</code> (e.g. VS Code Live Server or <code>npx serve .</code>) instead of opening via <code>file://</code>.
+    </div>
+    <span class="spinner spinner-lg" aria-hidden="true"></span>
+    <p id="auth-gate-text">Verifying administrator authorization...</p>
+  </div>
+
+  <!-- Protected Dashboard Shell -->
+  <div id="dashboard-shell" class="dashboard-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Admin sidebar navigation">
+      <div class="sidebar-header">
+        <a href="../index.html" class="brand" target="_blank" rel="noopener noreferrer">
+          <span class="brand-mark">M</span>
+          <span>mahin<span class="brand-dot">.</span></span>
+        </a>
+        <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close navigation menu">×</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="CMS Sections">
+        <button type="button" class="nav-item active" data-section="overview">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">◈</i><span>Overview</span></span>
+        </button>
+
+        <div class="nav-section-label">Portfolio Content</div>
+        <button type="button" class="nav-item" data-section="profile">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">◉</i><span>Profile &amp; Settings</span></span>
+        </button>
+        <button type="button" class="nav-item" data-section="projects">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">◧</i><span>Projects</span></span>
+        </button>
+        <button type="button" class="nav-item" data-section="skills">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">⌘</i><span>Skills</span></span>
+        </button>
+        <button type="button" class="nav-item" data-section="experiences">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">◷</i><span>Experiences</span></span>
+        </button>
+        <button type="button" class="nav-item" data-section="achievements">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">★</i><span>Achievements</span></span>
+        </button>
+
+        <div class="nav-section-label">Communication &amp; Assets</div>
+        <button type="button" class="nav-item" data-section="social-links">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">↗</i><span>Social Links</span></span>
+        </button>
+        <button type="button" class="nav-item" data-section="contact-info">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">⌖</i><span>Contact Info</span></span>
+        </button>
+        <button type="button" class="nav-item" data-section="messages">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">✉</i><span>Contact Messages</span></span>
+          <span id="unread-nav-badge" class="nav-count hidden" aria-label="Unread messages">0</span>
+        </button>
+        <button type="button" class="nav-item" data-section="storage">
+          <span class="nav-item-main"><i class="nav-icon" aria-hidden="true">☁</i><span>Storage Manager</span></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-user-chip">
+          <small>Authorized Admin</small>
+          <span id="admin-email-display" class="admin-user-email">Loading...</span>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-block">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+            ☰
+          </button>
+          <div>
+            <h1 id="topbar-title" class="topbar-title">Dashboard Overview</h1>
+            <p id="topbar-subtitle" class="topbar-subtitle">Portfolio metrics, recent activity, and quick controls</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="refresh-section-btn" class="btn btn-ghost btn-sm" title="Refresh active section">
+            ↻ Refresh
+          </button>
+          <a href="../index.html" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+            Live Portfolio ↗
+          </a>
+        </div>
+      </header>
+
+      <main id="workspace" class="workspace" tabindex="-1">
+        <!-- Active CMS section renders cleanly here via DOM manipulation -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Form Modal Dialog -->
+  <dialog id="form-dialog" class="cms-dialog" aria-labelledby="form-dialog-title">
+    <div class="dialog-header">
+      <h2 id="form-dialog-title">Edit Item</h2>
+      <button type="button" id="form-dialog-close" class="dialog-close" aria-label="Close modal">×</button>
+    </div>
+    <div id="form-dialog-body"></div>
+  </dialog>
+
+  <!-- Reusable Confirmation Dialog -->
+  <dialog id="confirm-dialog" class="cms-dialog" style="max-width: 440px;" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-header">
+      <h2 id="confirm-dialog-title">Confirm Action</h2>
+      <button type="button" id="confirm-dialog-cancel-x" class="dialog-close" aria-label="Close modal">×</button>
+    </div>
+    <p id="confirm-dialog-message" style="color: var(--muted); margin: 0;"></p>
+    <div class="dialog-footer">
+      <button type="button" id="confirm-dialog-cancel" class="btn btn-secondary">Cancel</button>
+      <button type="button" id="confirm-dialog-ok" class="btn btn-danger">Confirm</button>
+    </div>
+  </dialog>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('protocol-warning-dash')?.classList.remove('hidden');
+      document.getElementById('auth-gate-text').textContent = 'HTTP server required for ES modules.';
+    }
+  </script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

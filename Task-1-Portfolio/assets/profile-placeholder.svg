@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-label="Profile photo placeholder">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263d68"/><stop offset="1" stop-color="#15172d"/></linearGradient><radialGradient id="r"><stop stop-color="#86b5ff" stop-opacity=".4"/><stop offset="1" stop-color="#86b5ff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="750" fill="url(#g)"/><circle cx="300" cy="290" r="250" fill="url(#r)"/>
+  <circle cx="300" cy="260" r="105" fill="#7189b0" opacity=".75"/><path d="M105 750c12-170 90-255 195-255s183 85 195 255" fill="#7189b0" opacity=".75"/>
+  <text x="300" y="660" fill="#eaf2ff" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="4">ADD YOUR PHOTO</text>
+</svg>

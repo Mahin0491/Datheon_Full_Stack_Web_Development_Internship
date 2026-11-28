@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080b14">
+  <title>Admin Login | Mahin Portfolio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-card" aria-labelledby="login-heading">
+    <div class="login-header">
+      <a href="../index.html" class="brand" aria-label="Mahin portfolio home">
+        <span class="brand-mark">M</span>
+        <span>mahin<span class="brand-dot">.</span></span>
+      </a>
+      <span class="brand-badge">Admin CMS</span>
+    </div>
+
+    <h1 id="login-heading" class="login-title">Sign in to CMS</h1>
+    <p class="login-subtitle">Authorized administrators only. Enter your credentials to manage portfolio content.</p>
+
+    <div id="protocol-warning" class="alert alert-warning hidden" role="alert">
+      <strong>Local HTTP Server Required:</strong> Browsers block JavaScript ES modules over <code>file://</code>. Start a local server (e.g. VS Code Live Server or <code>npx serve .</code>) and open <code>/admin/</code> via <code>http://localhost</code>.
+    </div>
+
+    <div id="config-warning" class="alert alert-warning hidden" role="status"></div>
+    <div id="login-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="login-email" class="form-label">Administrator Email</label>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          class="form-control"
+          placeholder="admin@example.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="login-password" class="form-label">Password</label>
+        <div class="password-field">
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+          <button
+            type="button"
+            id="toggle-password"
+            class="password-toggle"
+            aria-label="Show password"
+            aria-pressed="false"
+          >Show</button>
+        </div>
+      </div>
+
+      <button type="submit" id="login-submit" class="btn btn-primary btn-block">
+        <span id="login-spinner" class="spinner hidden" aria-hidden="true"></span>
+        <span id="login-btn-label">Sign In</span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <a href="../index.html">← Back to Portfolio</a>
+      <span class="security-pill">
+        <span class="security-dot" aria-hidden="true"></span>
+        Protected by Supabase RLS
+      </span>
+    </div>
+  </main>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('protocol-warning')?.classList.remove('hidden');
+    }
+  </script>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
