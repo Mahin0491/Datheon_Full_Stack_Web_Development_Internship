@@ -146,13 +146,13 @@ button {
   gap: 30px;
 }
 
-.nav-links > a {
+.nav-links>a {
   font-size: 0.88rem;
   color: var(--muted);
   transition: color 0.2s;
 }
 
-.nav-links > a:hover,
+.nav-links>a:hover,
 .social-links a:hover {
   color: var(--text);
 }
@@ -787,7 +787,7 @@ button {
   margin: auto;
 }
 
-.contact-panel > p:not(.eyebrow) {
+.contact-panel>p:not(.eyebrow) {
   color: var(--muted);
   max-width: 500px;
   margin: 18px auto 26px;
@@ -862,7 +862,7 @@ button {
   margin: 0 0 14px;
 }
 
-.project-modal > p:not(.eyebrow) {
+.project-modal>p:not(.eyebrow) {
   color: var(--muted);
 }
 
@@ -999,7 +999,7 @@ button {
     display: flex;
   }
 
-  .nav-links > a {
+  .nav-links>a {
     padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
@@ -1330,6 +1330,7 @@ button {
 }
 
 @media (max-width: 650px) {
+
   .achievements-grid,
   .contact-form-row {
     grid-template-columns: 1fr;
@@ -1340,6 +1341,7 @@ button {
    Accessibility: Reduced Motion
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -1354,4 +1356,18 @@ button {
     transform: none !important;
     transition: none !important;
   }
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
