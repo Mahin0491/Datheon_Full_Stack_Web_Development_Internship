@@ -11,7 +11,7 @@
 ## Architecture Overview
 
 - **Frontend:** Semantic HTML5, modular CSS3 (`css/tokens.css`, `css/styles.css`, `css/responsive.css`, `css/auth.css`, `css/checkout-orders.css`), and native ES Modules (`js/`, `js/services/`, `js/ui/`) with **zero framework or bundler dependencies**.
-- **Backend Platform (Supabase Project `aromabyte-dev`):**
+- **Backend Platform (Supabase Production):**
   - **PostgreSQL 17.12** schema (`22` tables across Migrations `001–011`, plus `payment_transactions` added in Migration `012` for `23` public tables total)
   - **Row Level Security (RLS)** enabled on all `23` public tables + `storage.objects`
   - **`SECURITY DEFINER` RPCs** for atomic stock reservation, server-computed multi-currency pricing, shipping zone quotes, demo multi-payment transitions, and admin fulfillment/refund/stock auditing
@@ -71,7 +71,7 @@ Set-Location "E:\DATHEON InternShip\Datheon_Full_Stack_Web_Development_Internshi
 node --test tests/*.test.js
 ```
 
-*(Latest verified run: `85/85` automated tests passed; `41/41` `.js`/`.mjs` syntax checks passed.)*
+*(Latest documented local run: `85/85` automated tests passed; `41/41` `.js`/`.mjs` syntax checks passed. Re-run locally after any code changes.)*
 
 ---
 
