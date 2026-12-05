@@ -1,47 +1,52 @@
 # DATHEON Full Stack Web Development Internship
 
-A collection of 3 full-stack web development projects completed as part of the **DATHEON Full Stack Web Development Internship**, showcasing practical skills in frontend development, backend integration, responsive design, and modern web technologies.
+A portfolio of **three completed web development projects** built during the DATHEON Full Stack Web Development Internship. This repository documents practical work in responsive frontend development, API integration, backend services, authentication, database design, and deployment.
 
-## 📁 Projects
+## Projects
 
-| Task | Project | Description | Status |
+| Task | Project | Highlights | Live Demo |
 |---|---|---|---|
-| Task 1 | Personal Developer Portfolio | Responsive developer portfolio with interactive features and Supabase Admin CMS | Completed |
-| Task 2 | Coming Soon | Project details will be added | Pending |
-| Task 3 | [Weather Forecast App (SkyPulse)](Task-3-Weather-App/README.md) | Real-time weather telemetry, 24h & 5-day forecast app built with HTML5, CSS3, ES6+ JavaScript, Node.js/Vercel proxy, and OpenWeatherMap API — [Live Demo](https://mahin-weather-app.vercel.app/) | Completed |
+| Task 1 | **Personal Developer Portfolio** | Responsive portfolio, dark/light theme, interactive project views, Supabase-powered content management | [View Portfolio](https://mahin-developer-portfolio.vercel.app/) |
+| Task 3 | **SkyPulse — Weather App** | Current weather, location search, autocomplete, hourly and 5-day forecasts, Celsius/Fahrenheit, responsive UI | [Open SkyPulse](https://mahin-weather-app.vercel.app/) |
+| Task 4 | **AromaByte — E-Commerce Platform** | Multi-currency storefront (BDT/USD), Supabase Auth, product catalogue, cart, wishlist, checkout, order tracking, admin dashboard | [Visit AromaByte](https://aromabyte-store.vercel.app/) |
 
-## 🛠️ Technologies
+> Task numbering follows the internship assignment structure; this repository currently contains the completed Task 1, Task 3, and Task 4 projects.
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- Node.js & Vercel Serverless Functions
-- OpenWeatherMap API
-- Supabase
-- Git & GitHub
+## Technology Stack
 
-## 🎯 Internship Objectives
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+), responsive design
+- **Backend & Data:** Supabase, PostgreSQL, Row Level Security (RLS), serverless functions
+- **APIs & Integrations:** OpenWeatherMap API
+- **Deployment:** Vercel
+- **Tools:** Git, GitHub, Node.js
 
-- Develop practical full-stack web development skills.
-- Build responsive and interactive web applications.
-- Understand backend integration and database management.
-- Practice version control and project deployment.
+## Repository Structure
 
-## 👨‍💻 Internship Program
+```text
+Datheon_Full_Stack_Web_Development_Internship/
+├── Task-1-Portfolio/       # Personal portfolio and Supabase CMS
+├── Task-3-Weather-App/     # SkyPulse weather application
+├── Task-4-Ecommerce/       # AromaByte e-commerce platform
+└── README.md
+```
+
+Each project directory contains its own README with features, setup instructions, and technical details.
+
+## Running the Projects
+
+- **Task 1 — Portfolio:** Open `Task-1-Portfolio/index.html` in a browser or use a local static server. See its README for Supabase setup details.
+- **Task 3 — SkyPulse:** Follow [Task-3-Weather-App/README.md](Task-3-Weather-App/README.md) for local setup and environment configuration.
+- **Task 4 — AromaByte:** Follow [Task-4-Ecommerce/README.md](Task-4-Ecommerce/README.md) for local setup, Supabase configuration, and tests.
+
+## Important Payment Notice
+
+AromaByte's bKash, Nagad, Rocket, card, and Cash on Delivery flows are demonstration/simulation workflows only. **No real money is transferred**, and live payment gateway processing is disabled.
+
+## About the Internship
 
 **Organization:** DATHEON  
 **Program:** Full Stack Web Development Internship
 
-## 📌 Repository Structure
-
-```text
-Datheon_Full_Stack_Web_Development_Internship/
-├── Task-1-Portfolio/
-├── Task-2/
-├── Task-3-Weather-App/
-└── README.md
-```
-
 ---
 
-*This repository documents my learning journey and practical project work during the DATHEON internship.*
+Built and documented by **[Syed Ifrat Hasan Mahin](https://github.com/Mahin0491)**.
