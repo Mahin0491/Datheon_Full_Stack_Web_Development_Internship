@@ -1,7 +1,7 @@
 # AromaByte — Full-Stack Multi-Currency E-Commerce Demo Platform
 
 **DATHEON Full Stack Web Development Internship · Task 4**  
-**Canonical Directory:** `E:\DATHEON InternShip\Datheon_Full_Stack_Web_Development_Internship\Task-4-Ecommerce`
+**Directory:** `Task-4-Ecommerce/`
 
 > **Simulation Notice — No Real Money Transferred**  
 > All online wallets (`bKash`, `Nagad`, `Rocket`), cards (`Visa`, `Mastercard`), and `COD` collection workflows in AromaByte operate **strictly in Demo Simulation Mode**. Live merchant payment gateways remain permanently disabled (`store_settings.online_payment_enabled = false`), and zero card numbers, CVVs, expiries, or mobile wallet PINs are ever requested or stored.
