@@ -1,0 +1,32 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.cache/
+tmp/
+temp/
+
+# Dependencies & test coverage (if ever generated locally)
+node_modules/
+coverage/
+
+# Local environment & secret files
+.env
+.env.*
+!.env.example
+
+# Local Supabase client configuration (untracked)
+js/config.local.js
+
+# Supabase CLI local state
+.supabase/
+supabase/.temp/
+supabase/.branches/

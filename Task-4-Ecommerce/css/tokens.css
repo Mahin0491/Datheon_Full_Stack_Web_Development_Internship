@@ -1,0 +1,58 @@
+/* ==========================================================================
+   AromaByte Design System — Shared Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #F3EFE9;
+  --bg-surface-hover: #F8F5F0;
+  --bg-dark: #18181B;
+
+  --ink-primary: #18181B;
+  --ink-secondary: #57534E;
+  --ink-muted: #78716C;
+  --ink-inverse: #FAF8F5;
+
+  --accent: #B8421B;
+  --accent-hover: #9A3412;
+  --accent-strong: #9A3412;
+  --accent-soft: #FFF1EB;
+  --accent-border: #F4C7B8;
+
+  --gold: #D97706;
+  --warning-soft: #FEF3C7;
+  --warning-ink: #92400E;
+  --success: #15803D;
+  --success-soft: #DCFCE7;
+  --danger: #B91C1C;
+  --danger-soft: #FEE2E2;
+
+  --border: #E7E2DA;
+  --border-subtle: #EDE8E0;
+  --border-strong: #D6CFC4;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(24, 24, 27, 0.08), 0 2px 6px -2px rgba(24, 24, 27, 0.04);
+  --shadow-lg: 0 20px 44px -12px rgba(24, 24, 27, 0.16);
+  --shadow-drawer: -12px 0 40px rgba(24, 24, 27, 0.18);
+
+  /* Layout & Motion */
+  --container-max: 1280px;
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-drawer: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}

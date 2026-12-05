@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in, register with email OTP verification, or recover your AromaByte customer account password." />
+  <title>Customer Account Access | AromaByte</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <div class="announcement-bar" role="note">
+      <div class="container announcement-inner">
+        <span class="announcement-pill">Secure Customer Auth</span>
+        <p class="announcement-text">
+          Supabase Email OTP verification &amp; encrypted recovery sessions · Customer accounts only
+        </p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand" aria-label="AromaByte storefront home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="#18181B" />
+              <path d="M12 15C12 11.4101 14.6863 8.5 18 8.5C21.3137 8.5 24 11.4101 24 15" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M9.5 15H26.5L24.9 27.2C24.72 28.5 23.62 29.5 22.3 29.5H13.7C12.38 29.5 11.28 28.5 11.1 27.2L9.5 15Z" fill="#FAF8F5" />
+              <path d="M14.5 22.5L18 17.5L21.5 22.5" stroke="#B8421B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15.8 21H20.2" stroke="#B8421B" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">AromaByte</span>
+            <span class="brand-tagline">Curated Goods</span>
+          </span>
+        </a>
+
+        <div class="auth-header-actions">
+          <a href="./index.html" class="btn btn-secondary">Back to Storefront</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="auth-main">
+      <div class="container auth-layout">
+        <aside class="auth-aside" aria-label="Customer account benefits">
+          <span class="hero-eyebrow">AromaByte Membership</span>
+          <h1 class="auth-aside-title">Shop across devices with verified security.</h1>
+          <p class="auth-aside-copy">
+            Create or sign in to your AromaByte customer account to keep your shopping bag, saved addresses, and demo orders synchronized across sessions.
+          </p>
+          <ul class="auth-feature-list">
+            <li class="auth-feature-item">
+              <span class="auth-feature-dot" aria-hidden="true"></span>
+              <div>
+                <span class="auth-feature-title">Email Verification</span>
+                <span class="auth-feature-desc">Confirm new customer accounts using your 6–8 digit email OTP code or verification link.</span>
+              </div>
+            </li>
+            <li class="auth-feature-item">
+              <span class="auth-feature-dot" aria-hidden="true"></span>
+              <div>
+                <span class="auth-feature-title">Guest-to-Account Cart Sync</span>
+                <span class="auth-feature-desc">Items added while browsing merge safely into your signed-in database cart.</span>
+              </div>
+            </li>
+            <li class="auth-feature-item">
+              <span class="auth-feature-dot" aria-hidden="true"></span>
+              <div>
+                <span class="auth-feature-title">Protected Recovery Flow</span>
+                <span class="auth-feature-desc">Password resets require an official Supabase recovery session link.</span>
+              </div>
+            </li>
+          </ul>
+        </aside>
+
+        <section class="auth-card" aria-label="Authentication forms">
+          <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" id="tab-login" class="auth-tab is-active" role="tab" aria-selected="true" aria-controls="view-login" data-view="login">
+              Sign In
+            </button>
+            <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false" aria-controls="view-register" data-view="register">
+              Create Account
+            </button>
+          </div>
+
+          <!-- Missing Supabase Config Notice -->
+          <div id="auth-config-banner" class="auth-banner is-warning" role="status" hidden>
+            <strong>Supabase Authentication Not Configured:</strong> Live registration, OTP verification, login, and password recovery require connecting your Supabase development project in <code>js/config.local.js</code>.
+          </div>
+
+          <!-- Already Signed In Notice -->
+          <div id="auth-active-banner" class="auth-banner is-success" role="status" hidden>
+            <p id="auth-active-summary" style="margin: 0;"></p>
+            <div class="auth-banner-actions">
+              <a id="auth-continue-link" href="./index.html" class="btn btn-primary">Continue to Storefront</a>
+              <button type="button" id="auth-signout-btn" class="btn btn-secondary">Sign Out</button>
+            </div>
+          </div>
+
+          <!-- Shared Status / Alert Banner -->
+          <div id="auth-feedback" class="auth-banner" role="alert" aria-live="polite" hidden></div>
+
+          <!-- 1. LOGIN VIEW -->
+          <div id="view-login" class="auth-view" role="tabpanel" aria-labelledby="tab-login">
+            <h2 id="login-heading" class="auth-view-title" tabindex="-1">Sign in to AromaByte</h2>
+            <p class="auth-view-subtitle">Enter your verified email address and password.</p>
+
+            <form id="login-form" class="auth-form" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="login-email">Email address</label>
+                <input type="email" id="login-email" class="form-input" autocomplete="email" required placeholder="you@example.com" />
+                <p id="login-email-error" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <div class="form-label-row">
+                  <label class="form-label" for="login-password">Password</label>
+                  <button type="button" class="btn-link" data-switch-view="forgot-password">Forgot password?</button>
+                </div>
+                <div class="password-wrap">
+                  <input type="password" id="login-password" class="form-input" autocomplete="current-password" required placeholder="Enter your password" />
+                  <button type="button" class="password-toggle-btn" data-toggle-password="login-password" aria-pressed="false" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+                <p id="login-password-error" class="field-error" hidden></p>
+              </div>
+
+              <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+
+            <div class="auth-footer-links">
+              <span>Need an account?</span>
+              <button type="button" class="btn-link" data-switch-view="register">Create customer account</button>
+              <span aria-hidden="true">·</span>
+              <a id="auth-admin-portal-link" class="btn-link" href="./auth.html?next=./admin.html#login">Admin Sign In</a>
+            </div>
+          </div>
+
+          <!-- 2. REGISTRATION VIEW -->
+          <div id="view-register" class="auth-view" role="tabpanel" aria-labelledby="tab-register" hidden>
+            <h2 id="register-heading" class="auth-view-title" tabindex="-1">Create your account</h2>
+            <p class="auth-view-subtitle">We will send a verification email (confirmation link or 6–8 digit OTP code) to confirm your account.</p>
+
+            <form id="register-form" class="auth-form" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="reg-name">Full name</label>
+                <input type="text" id="reg-name" class="form-input" autocomplete="name" required maxlength="120" placeholder="e.g. Ayesha Rahman" />
+                <p id="reg-name-error" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="reg-email">Email address</label>
+                <input type="email" id="reg-email" class="form-input" autocomplete="email" required maxlength="254" placeholder="you@example.com" />
+                <p id="reg-email-error" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="reg-password">Password</label>
+                <div class="password-wrap">
+                  <input type="password" id="reg-password" class="form-input" autocomplete="new-password" required placeholder="Minimum 8 characters" />
+                  <button type="button" class="password-toggle-btn" data-toggle-password="reg-password" aria-pressed="false" aria-label="Show password">
+                    Show
+                  </button>
+                </div>
+                <p id="reg-password-error" class="field-error" hidden></p>
+
+                <div class="strength-box" id="reg-strength-box" aria-live="polite">
+                  <div class="strength-header">
+                    <span>Password strength</span>
+                    <span id="reg-strength-label">Weak</span>
+                  </div>
+                  <div class="strength-bars" aria-hidden="true">
+                    <span class="strength-bar" data-bar="1"></span>
+                    <span class="strength-bar" data-bar="2"></span>
+                    <span class="strength-bar" data-bar="3"></span>
+                    <span class="strength-bar" data-bar="4"></span>
+                  </div>
+                  <ul class="strength-hints">
+                    <li id="hint-len">At least 8 characters</li>
+                    <li id="hint-mix">Includes letters and at least one number</li>
+                    <li id="hint-sym">Stronger with uppercase/lowercase or symbol</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="reg-confirm">Confirm password</label>
+                <div class="password-wrap">
+                  <input type="password" id="reg-confirm" class="form-input" autocomplete="new-password" required placeholder="Re-enter your password" />
+                  <button type="button" class="password-toggle-btn" data-toggle-password="reg-confirm" aria-pressed="false" aria-label="Show confirm password">
+                    Show
+                  </button>
+                </div>
+                <p id="reg-confirm-error" class="field-error" hidden></p>
+              </div>
+
+              <button type="submit" id="reg-submit-btn" class="btn btn-primary btn-block">Create Account &amp; Send Verification</button>
+            </form>
+
+            <div class="auth-footer-links">
+              <span>Already registered?</span>
+              <button type="button" class="btn-link" data-switch-view="login">Sign in</button>
+            </div>
+          </div>
+
+          <!-- 3. EMAIL OTP / LINK VERIFICATION VIEW -->
+          <div id="view-verify-otp" class="auth-view" hidden>
+            <h2 id="otp-heading" class="auth-view-title" tabindex="-1">Verify your email</h2>
+            <p class="auth-view-subtitle">
+              Enter the 6–8 digit verification code from your email, or click the confirmation link inside the email.
+            </p>
+
+            <div id="otp-success-box" class="auth-banner is-success" hidden>
+              <p style="margin: 0;">
+                Your email has been verified and your AromaByte customer account is active.
+              </p>
+              <div class="auth-banner-actions">
+                <a id="otp-continue-link" href="./index.html" class="btn btn-primary">Continue to Storefront</a>
+                <button type="button" class="btn btn-secondary" data-switch-view="login">Go to Sign In</button>
+              </div>
+            </div>
+
+            <form id="otp-form" class="auth-form" novalidate>
+              <div class="auth-banner" role="note" style="margin-bottom: 0.25rem;">
+                If your confirmation email contains a <strong>Confirm your email</strong> button or link instead of numbers, clicking that link in your email will complete verification automatically.
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="otp-email">Email address</label>
+                <input type="email" id="otp-email" class="form-input" autocomplete="email" required placeholder="you@example.com" />
+                <p id="otp-email-error" class="field-error" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="otp-code">Verification code (6–8 digits)</label>
+                <input
+                  type="text"
+                  id="otp-code"
+                  class="form-input otp-input"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  maxlength="8"
+                  pattern="\d{6,8}"
+                  required
+                  placeholder="123456"
+                />
+                <p id="otp-code-error" class="field-error" hidden></p>
+              </div>
+
+              <button type="submit" id="otp-submit-btn" class="btn btn-primary btn-block">Verify Email</button>
+
+              <div class="otp-resend-row">
+                <span id="otp-cooldown-label">Did not receive the code?</span>
+                <button type="button" id="otp-resend-btn" class="btn-link">Resend verification email</button>
+              </div>
+            </form>
+
+            <div class="auth-footer-links">
+              <button type="button" class="btn-link" data-switch-view="login">Back to Sign In</button>
+              <button type="button" class="btn-link" data-switch-view="register">Use different email</button>
+            </div>
+          </div>
+
+          <!-- 4. FORGOT PASSWORD VIEW -->
+          <div id="view-forgot-password" class="auth-view" hidden>
+            <h2 id="forgot-heading" class="auth-view-title" tabindex="-1">Recover your password</h2>
+            <p class="auth-view-subtitle">Enter your email address to receive a secure password reset link.</p>
+
+            <form id="forgot-form" class="auth-form" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="forgot-email">Registered email address</label>
+                <input type="email" id="forgot-email" class="form-input" autocomplete="email" required placeholder="you@example.com" />
+                <p id="forgot-email-error" class="field-error" hidden></p>
+              </div>
+
+              <button type="submit" id="forgot-submit-btn" class="btn btn-primary btn-block">Send Recovery Link</button>
+            </form>
+
+            <div class="auth-footer-links">
+              <button type="button" class="btn-link" data-switch-view="login">Back to Sign In</button>
+              <button type="button" class="btn-link" data-switch-view="register">Create Account</button>
+            </div>
+          </div>
+
+          <!-- 5. PASSWORD RESET VIEW (Requires active Supabase recovery session) -->
+          <div id="view-reset-password" class="auth-view" hidden>
+            <h2 id="reset-heading" class="auth-view-title" tabindex="-1">Set a new password</h2>
+            <p class="auth-view-subtitle">Choose a strong new password for your AromaByte account.</p>
+
+            <div id="reset-invalid-box" class="auth-banner is-warning" hidden>
+              <p style="margin: 0;">
+                Your password recovery session is missing or has expired. Request a fresh recovery link to continue.
+              </p>
+              <div class="auth-banner-actions">
+                <button type="button" class="btn btn-primary" data-switch-view="forgot-password">Request Recovery Link</button>
+                <button type="button" class="btn btn-secondary" data-switch-view="login">Back to Sign In</button>
+              </div>
+            </div>
+
+            <form id="reset-form" class="auth-form" novalidate hidden>
+              <div class="form-field">
+                <label class="form-label" for="reset-password">New password</label>
+                <div class="password-wrap">
+                  <input type="password" id="reset-password" class="form-input" autocomplete="new-password" required placeholder="Minimum 8 characters" />
+                  <button type="button" class="password-toggle-btn" data-toggle-password="reset-password" aria-pressed="false" aria-label="Show new password">
+                    Show
+                  </button>
+                </div>
+                <p id="reset-password-error" class="field-error" hidden></p>
+
+                <div class="strength-box" id="reset-strength-box" aria-live="polite">
+                  <div class="strength-header">
+                    <span>Password strength</span>
+                    <span id="reset-strength-label">Weak</span>
+                  </div>
+                  <div class="strength-bars" aria-hidden="true">
+                    <span class="strength-bar" data-bar="1"></span>
+                    <span class="strength-bar" data-bar="2"></span>
+                    <span class="strength-bar" data-bar="3"></span>
+                    <span class="strength-bar" data-bar="4"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="reset-confirm">Confirm new password</label>
+                <div class="password-wrap">
+                  <input type="password" id="reset-confirm" class="form-input" autocomplete="new-password" required placeholder="Re-enter new password" />
+                  <button type="button" class="password-toggle-btn" data-toggle-password="reset-confirm" aria-pressed="false" aria-label="Show confirm password">
+                    Show
+                  </button>
+                </div>
+                <p id="reset-confirm-error" class="field-error" hidden></p>
+              </div>
+
+              <button type="submit" id="reset-submit-btn" class="btn btn-primary btn-block">Update Password</button>
+            </form>
+
+            <div id="reset-success-box" class="auth-banner is-success" hidden>
+              <p style="margin: 0;">Your password has been updated securely.</p>
+              <div class="auth-banner-actions">
+                <a href="./index.html" class="btn btn-primary">Return to Storefront</a>
+                <button type="button" class="btn btn-secondary" data-switch-view="login">Go to Sign In</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-logo">AromaByte</p>
+          <p class="footer-copy">DATHEON Full Stack Web Development Internship — Customer Auth &amp; Security Layer.</p>
+        </div>
+        <div class="footer-details">
+          <p class="footer-note"><strong>Security Notice:</strong> Passwords, OTPs, and recovery tokens are never stored in plain application state.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/auth-page.js"></script>
+</body>
+</html>

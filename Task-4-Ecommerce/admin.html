@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AromaByte Admin Dashboard — Manage demo orders, courier tracking, COD collection, products, inventory, customers, and simulation settings." />
+  <title>Admin Dashboard | AromaByte</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/checkout-orders.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <div class="announcement-bar" role="note">
+      <div class="container announcement-inner">
+        <span class="announcement-pill">Admin Operations</span>
+        <p class="announcement-text">Simulation Mode — No Real Money Transferred. Role-gated via PostgreSQL RLS &amp; SECURITY DEFINER RPCs.</p>
+      </div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a id="admin-brand-link" href="./index.html" class="brand" aria-label="AromaByte storefront">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="#18181B" />
+              <path d="M12 15C12 11.4101 14.6863 8.5 18 8.5C21.3137 8.5 24 11.4101 24 15" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M9.5 15H26.5L24.9 27.2C24.72 28.5 23.62 29.5 22.3 29.5H13.7C12.38 29.5 11.28 28.5 11.1 27.2L9.5 15Z" fill="#FAF8F5" />
+              <path d="M14.5 22.5L18 17.5L21.5 22.5" stroke="#B8421B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15.8 21H20.2" stroke="#B8421B" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">AromaByte</span>
+            <span class="brand-tagline">Admin Console</span>
+          </span>
+        </a>
+
+        <div class="header-actions header-actions-end">
+          <a id="admin-store-link" href="./index.html" class="header-auth-link">Storefront</a>
+          <a id="admin-account-link" href="./account.html" class="header-auth-link">Account</a>
+          <a id="admin-orders-link" href="./orders.html" class="header-auth-link">Orders</a>
+          <div class="header-auth">
+            <a id="admin-signin-link" class="header-auth-link" href="./auth.html?next=./admin.html#login" hidden>Admin Sign In</a>
+            <button type="button" id="admin-signout-btn" class="header-logout-btn" hidden>Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="orders-page-main">
+      <div class="container">
+        <div class="page-intro-row">
+          <div>
+            <span class="sim-badge">Simulation Mode — No Real Money Transferred.</span>
+            <h1 class="page-title">Admin Store Management</h1>
+            <p class="page-subtitle">
+              Real-time overview of demo orders, fulfillment workflows, COD collection, catalog products, inventory, customers, and store settings.
+            </p>
+          </div>
+          <div class="inline-controls">
+            <span id="admin-identity-badge" class="section-step-tag" hidden>Role Checking...</span>
+            <button type="button" id="admin-refresh-all-btn" class="btn btn-secondary" hidden>Refresh All Data</button>
+          </div>
+        </div>
+
+        <div id="admin-status-box" class="panel-card" role="status" hidden></div>
+        <div id="admin-feedback" class="auth-banner" role="alert" hidden></div>
+
+        <!-- Authorized Admin Workspace (hidden until role === 'admin' verified) -->
+        <div id="admin-workspace" hidden>
+          <div id="admin-tabs" class="orders-tabs" role="tablist" aria-label="Admin console sections">
+            <button type="button" id="tab-admin-overview" class="orders-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-admin-overview" data-admin-tab="overview">
+              Overview &amp; KPIs
+            </button>
+            <button type="button" id="tab-admin-orders" class="orders-tab-btn" role="tab" aria-selected="false" aria-controls="panel-admin-orders" data-admin-tab="orders">
+              Orders &amp; COD (<span id="admin-tab-orders-count">0</span>)
+            </button>
+            <button type="button" id="tab-admin-products" class="orders-tab-btn" role="tab" aria-selected="false" aria-controls="panel-admin-products" data-admin-tab="products">
+              Products &amp; Stock (<span id="admin-tab-products-count">0</span>)
+            </button>
+            <button type="button" id="tab-admin-customers" class="orders-tab-btn" role="tab" aria-selected="false" aria-controls="panel-admin-customers" data-admin-tab="customers">
+              Customers (<span id="admin-tab-customers-count">0</span>)
+            </button>
+            <button type="button" id="tab-admin-settings" class="orders-tab-btn" role="tab" aria-selected="false" aria-controls="panel-admin-settings" data-admin-tab="settings">
+              Settings &amp; Shipping
+            </button>
+          </div>
+
+          <!-- 1. Overview & KPIs -->
+          <section id="panel-admin-overview" role="tabpanel" aria-labelledby="tab-admin-overview">
+            <div class="sim-notice-banner" role="note">
+              <div>
+                <strong>Simulated Demo Metrics Only:</strong> All order totals and payment volumes reflect demo test orders and simulated provider flows — no real money transferred.
+              </div>
+            </div>
+
+            <div id="admin-kpi-grid" class="admin-kpi-grid"></div>
+
+            <div class="admin-overview-split" style="margin-top: 1.25rem;">
+              <div class="panel-card">
+                <div class="section-card-head">
+                  <h2 class="section-card-title">Action Queue: Uncollected COD &amp; Pending Orders</h2>
+                </div>
+                <div id="admin-action-queue" class="orders-stack"></div>
+              </div>
+
+              <div class="panel-card">
+                <div class="section-card-head">
+                  <h2 class="section-card-title">Low Stock &amp; Out of Stock Alerts</h2>
+                </div>
+                <div id="admin-low-stock-list" class="orders-stack"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Orders Management -->
+          <section id="panel-admin-orders" role="tabpanel" aria-labelledby="tab-admin-orders" hidden>
+            <div class="panel-card" style="margin-bottom: 1.25rem;">
+              <div class="admin-filter-row">
+                <div class="field-group" style="flex: 1 1 240px;">
+                  <label for="admin-order-search">Search Orders</label>
+                  <input type="search" id="admin-order-search" class="field-control" placeholder="Order #, customer name, email, or phone..." />
+                </div>
+                <div class="field-group">
+                  <label for="admin-order-status-filter">Order Status</label>
+                  <select id="admin-order-status-filter" class="field-control">
+                    <option value="all">All Statuses</option>
+                    <option value="pending_payment">Pending Payment</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="processing">Processing</option>
+                    <option value="packed">Packed</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="out_for_delivery">Out for Delivery</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                    <option value="return_requested">Return Requested</option>
+                    <option value="returned">Returned</option>
+                    <option value="refunded">Refunded</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="admin-order-channel-filter">Payment Method</label>
+                  <select id="admin-order-channel-filter" class="field-control">
+                    <option value="all">All Methods</option>
+                    <option value="cod_uncollected">Uncollected Demo COD</option>
+                    <option value="cod">Cash on Delivery (COD)</option>
+                    <option value="bkash">bKash (Demo)</option>
+                    <option value="nagad">Nagad (Demo)</option>
+                    <option value="rocket">Rocket (Demo)</option>
+                    <option value="visa">Visa (Demo)</option>
+                    <option value="mastercard">Mastercard (Demo)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="orders-layout">
+              <div class="panel-card">
+                <div class="section-card-head">
+                  <h2 class="section-card-title">Store Orders (<span id="admin-filtered-orders-count">0</span>)</h2>
+                </div>
+                <div id="admin-orders-list" class="order-list-card"></div>
+              </div>
+
+              <div id="admin-order-detail" class="panel-card">
+                <p class="choice-card-meta">Select an order from the list to inspect items, status transitions, courier tracking, and COD collection.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Products, Inventory & Categories -->
+          <section id="panel-admin-products" role="tabpanel" aria-labelledby="tab-admin-products" hidden>
+            <div class="panel-card" style="margin-bottom: 1.25rem;">
+              <div class="section-card-head">
+                <h2 class="section-card-title">Product Catalog &amp; Inventory</h2>
+                <button type="button" id="admin-new-product-btn" class="btn btn-primary">+ Add New Product</button>
+              </div>
+
+              <div class="admin-filter-row" style="margin-bottom: 1rem;">
+                <div class="field-group" style="flex: 1 1 220px;">
+                  <label for="admin-product-search">Search Products</label>
+                  <input type="search" id="admin-product-search" class="field-control" placeholder="Title, SKU, or category..." />
+                </div>
+                <div class="field-group">
+                  <label for="admin-product-filter">Inventory View</label>
+                  <select id="admin-product-filter" class="field-control">
+                    <option value="all">All Products</option>
+                    <option value="active">Active Only</option>
+                    <option value="inactive">Inactive / Archived</option>
+                    <option value="low_stock">Low / Out of Stock</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Add / Edit Product Form -->
+              <form id="admin-product-form" class="address-form-grid admin-form-card" novalidate hidden style="margin-bottom: 1.25rem;">
+                <input type="hidden" id="prod-id" value="" />
+                <div class="field-group is-full">
+                  <strong id="prod-form-heading">Add New Product</strong>
+                </div>
+                <div class="field-group">
+                  <label for="prod-title">Title</label>
+                  <input type="text" id="prod-title" class="field-control" maxlength="220" required />
+                </div>
+                <div class="field-group">
+                  <label for="prod-sku">SKU</label>
+                  <input type="text" id="prod-sku" class="field-control" maxlength="64" required placeholder="AB-CAT-001" />
+                </div>
+                <div class="field-group">
+                  <label for="prod-slug">URL Slug</label>
+                  <input type="text" id="prod-slug" class="field-control" maxlength="160" required placeholder="product-slug" />
+                </div>
+                <div class="field-group">
+                  <label for="prod-category">Category</label>
+                  <select id="prod-category" class="field-control" required></select>
+                </div>
+                <div class="field-group">
+                  <label for="prod-price-poisha">Base Price (BDT Poisha; 100 = ৳1.00) <span id="prod-price-preview" class="choice-card-meta"></span></label>
+                  <input type="number" id="prod-price-poisha" class="field-control" min="0" step="1" required />
+                </div>
+                <div class="field-group">
+                  <label for="prod-compare-poisha">Compare-At Price Poisha (optional)</label>
+                  <input type="number" id="prod-compare-poisha" class="field-control" min="0" step="1" placeholder="Leave blank if no comparison price" />
+                </div>
+                <div class="field-group">
+                  <label for="prod-usd-cents">USD Override Cents (optional)</label>
+                  <input type="number" id="prod-usd-cents" class="field-control" min="0" step="1" placeholder="Blank uses live exchange rate" />
+                </div>
+                <div class="field-group">
+                  <label for="prod-weight">Weight (grams)</label>
+                  <input type="number" id="prod-weight" class="field-control" min="1" step="1" value="500" required />
+                </div>
+                <div class="field-group">
+                  <label for="prod-stock">Stock Quantity</label>
+                  <input type="number" id="prod-stock" class="field-control" min="0" step="1" value="10" required />
+                </div>
+                <div class="field-group">
+                  <label for="prod-low-stock">Low Stock Threshold</label>
+                  <input type="number" id="prod-low-stock" class="field-control" min="0" step="1" value="5" required />
+                </div>
+                <div class="field-group">
+                  <label for="prod-shipping-class">Shipping Class</label>
+                  <select id="prod-shipping-class" class="field-control">
+                    <option value="standard">Standard</option>
+                    <option value="fragile">Fragile</option>
+                    <option value="heavy">Heavy</option>
+                    <option value="oversized">Oversized</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="prod-image-url">Primary Image URL (https:// or ./assets/...)</label>
+                  <input type="text" id="prod-image-url" class="field-control" placeholder="https://... or ./assets/images/..." />
+                </div>
+                <div class="field-group is-full">
+                  <label for="prod-image-file">Or Upload Product Image File (JPEG/PNG/WebP &le; 5MB -> product-images bucket)</label>
+                  <input type="file" id="prod-image-file" class="field-control" accept="image/jpeg,image/png,image/webp" />
+                </div>
+                <div class="field-group is-full">
+                  <label for="prod-description">Description</label>
+                  <textarea id="prod-description" class="field-control" rows="3" maxlength="1500"></textarea>
+                </div>
+                <div class="field-group is-full">
+                  <div class="inline-controls">
+                    <label style="display:inline-flex;align-items:center;gap:0.4rem;">
+                      <input type="checkbox" id="prod-active" checked /> Active in Storefront
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:0.4rem;">
+                      <input type="checkbox" id="prod-oversized" /> Oversized Handling
+                    </label>
+                  </div>
+                </div>
+                <div class="field-group is-full">
+                  <div class="inline-controls">
+                    <button type="submit" id="prod-save-btn" class="btn btn-primary">Save Product</button>
+                    <button type="button" id="prod-cancel-btn" class="btn btn-secondary">Cancel</button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="admin-products-list" class="orders-stack"></div>
+            </div>
+
+            <!-- Category Management -->
+            <div class="panel-card">
+              <div class="section-card-head">
+                <h2 class="section-card-title">Categories</h2>
+              </div>
+              <form id="admin-category-form" class="inline-controls" style="margin-bottom: 1rem;">
+                <input type="hidden" id="cat-id" value="" />
+                <input type="text" id="cat-name" class="field-control" placeholder="Category name" aria-label="Category name" required style="flex:1 1 180px;" />
+                <input type="text" id="cat-slug" class="field-control" placeholder="category-slug" aria-label="Category slug" required style="flex:1 1 160px;" />
+                <input type="number" id="cat-order" class="field-control" value="10" min="0" aria-label="Category display order" style="width:90px;" />
+                <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.85rem;">
+                  <input type="checkbox" id="cat-active" checked /> Active
+                </label>
+                <button type="submit" id="cat-save-btn" class="btn btn-secondary">Save Category</button>
+              </form>
+              <div id="admin-categories-list" class="option-grid"></div>
+            </div>
+          </section>
+
+          <!-- 4. Customers Directory (Read-Only) -->
+          <section id="panel-admin-customers" role="tabpanel" aria-labelledby="tab-admin-customers" hidden>
+            <div class="panel-card">
+              <div class="section-card-head">
+                <h2 class="section-card-title">Registered Accounts Directory (Read-Only)</h2>
+                <input type="search" id="admin-customer-search" class="field-control" placeholder="Filter by name, email, role..." aria-label="Filter registered accounts by name, email, or role" style="max-width: 280px;" />
+              </div>
+              <p class="choice-card-meta" style="margin: 0 0 1rem;">
+                Privacy-scoped directory listing non-secret profile metadata only. Passwords, OTPs, and auth tokens are never exposed.
+              </p>
+              <div id="admin-customers-list" class="admin-table-wrap"></div>
+            </div>
+          </section>
+
+          <!-- 5. Store Settings & Shipping Rules -->
+          <section id="panel-admin-settings" role="tabpanel" aria-labelledby="tab-admin-settings" hidden>
+            <div class="account-grid">
+              <div class="panel-card">
+                <div class="section-card-head">
+                  <h2 class="section-card-title">Simulation &amp; Payment Settings</h2>
+                  <span class="sim-badge">Real Payments Permanently Off</span>
+                </div>
+                <form id="admin-settings-form" class="orders-stack">
+                  <label class="choice-card" style="cursor: pointer;">
+                    <input type="checkbox" id="setting-cod-enabled" />
+                    <div class="choice-card-body">
+                      <strong class="choice-card-title">Cash on Delivery (Demo) — `cod_enabled`</strong>
+                      <span class="choice-card-meta">Controls placement of new Demo COD orders in Bangladesh. Existing delivered COD orders can always still be collected by admins.</span>
+                    </div>
+                  </label>
+                  <label class="choice-card" style="cursor: pointer;">
+                    <input type="checkbox" id="setting-demo-payments-enabled" />
+                    <div class="choice-card-body">
+                      <strong class="choice-card-title">Simulated Online Wallets &amp; Cards — `demo_payments_enabled`</strong>
+                      <span class="choice-card-meta">Controls bKash, Nagad, Rocket, Visa, and Mastercard demo payment flows independently of COD and real gateways.</span>
+                    </div>
+                  </label>
+                  <label class="choice-card" style="opacity: 0.8;">
+                    <input type="checkbox" id="setting-real-online-disabled" disabled />
+                    <div class="choice-card-body">
+                      <strong class="choice-card-title">Live / Real-Money Gateway (`online_payment_enabled`)</strong>
+                      <span id="setting-real-status-note" class="choice-card-meta">Locked OFF (`false`). No real money transactions permitted in Demo Mode.</span>
+                    </div>
+                  </label>
+                  <button type="submit" id="settings-save-btn" class="btn btn-primary">Save Demo Settings</button>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <div class="section-card-head">
+                  <h2 class="section-card-title">Active Tax, Currency &amp; Shipping Rules</h2>
+                </div>
+                <div id="admin-rules-summary" class="orders-stack"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-logo">AromaByte</p>
+          <p class="footer-copy">DATHEON Internship — Role-Gated Admin Store Operations Console.</p>
+        </div>
+        <div class="footer-details">
+          <p class="footer-note"><strong>Demo Safety Notice:</strong> Simulation Mode — No Real Money Transferred. All mutations recorded in immutable PostgreSQL audit logs.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./js/admin-page.js"></script>
+</body>
+</html>

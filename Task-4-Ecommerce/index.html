@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AromaByte — Curated modern retail storefront with multi-currency BDT/USD display, domestic Bangladesh delivery, and international air shipping." />
+  <title>AromaByte | Curated Modern Storefront</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Top Announcement Strip -->
+    <div class="announcement-bar" role="note">
+      <div class="container announcement-inner">
+        <span class="announcement-pill">AromaByte Preview</span>
+        <p id="announcement-text" class="announcement-text">
+          Multi-currency storefront · BDT (৳) domestic &amp; USD ($) international air · Preview mode
+        </p>
+      </div>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="./index.html" class="brand" aria-label="AromaByte home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="#18181B" />
+              <path d="M12 15C12 11.4101 14.6863 8.5 18 8.5C21.3137 8.5 24 11.4101 24 15" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M9.5 15H26.5L24.9 27.2C24.72 28.5 23.62 29.5 22.3 29.5H13.7C12.38 29.5 11.28 28.5 11.1 27.2L9.5 15Z" fill="#FAF8F5" />
+              <path d="M14.5 22.5L18 17.5L21.5 22.5" stroke="#B8421B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15.8 21H20.2" stroke="#B8421B" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">AromaByte</span>
+            <span class="brand-tagline">Curated Goods</span>
+          </span>
+        </a>
+
+        <form class="search-form" id="search-form" role="search" novalidate>
+          <label class="sr-only" for="search-input">Search products by title or SKU</label>
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.75" />
+              <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search products by title..."
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="100"
+          />
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-clear-btn"
+            aria-label="Clear search query"
+            hidden
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <div class="currency-control">
+            <label class="sr-only" for="currency-select">Display currency</label>
+            <select id="currency-select" class="currency-select" aria-label="Display currency">
+              <option value="BDT">BDT (৳)</option>
+              <option value="USD">USD ($)</option>
+            </select>
+          </div>
+
+          <div class="header-auth" id="header-auth">
+            <a id="header-auth-link" class="header-auth-link" href="./auth.html#login">
+              Sign In
+            </a>
+            <div id="header-user-menu" class="header-user-menu" hidden>
+              <a id="header-account-link" class="header-auth-link" href="./account.html">
+                Account
+              </a>
+              <a id="header-orders-link" class="header-auth-link header-orders-link" href="./orders.html">
+                Orders
+              </a>
+              <a id="header-admin-link" class="header-auth-link" href="./admin.html" hidden>
+                Admin
+              </a>
+              <span id="header-user-pill" class="header-user-pill" title="Signed in customer">
+                <span class="header-user-avatar" id="header-user-avatar" aria-hidden="true">A</span>
+                <span class="header-user-name" id="header-user-name">Customer</span>
+              </span>
+              <button
+                type="button"
+                id="header-logout-btn"
+                class="header-logout-btn"
+                aria-label="Sign out of your account"
+              >
+                Sign Out
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="cart-toggle-btn"
+            class="cart-trigger"
+            aria-controls="cart-drawer"
+            aria-expanded="false"
+            aria-label="Open shopping cart, 0 items"
+          >
+            <span class="cart-trigger-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 8V6.5C8 4.29086 9.79086 2.5 12 2.5C14.2091 2.5 16 4.29086 16 6.5V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M4.75 8H19.25L20.35 19.3C20.47 20.53 19.51 21.6 18.27 21.6H5.73C4.49 21.6 3.53 20.53 3.65 19.3L4.75 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="cart-trigger-label">Cart</span>
+            <span id="cart-badge" class="cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Editorial Storefront Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <span class="hero-eyebrow">Global Storefront · BDT &amp; USD</span>
+            <h1 id="hero-title" class="hero-title">Everyday objects, thoughtfully curated.</h1>
+            <p class="hero-subtitle">
+              Discover precision electronics, fine jewelry, and contemporary wardrobe staples with automatic regional BDT/USD currency display and persistent cart sync.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog-section" class="btn btn-primary">Explore Collection</a>
+              <div class="hero-metrics" aria-label="Storefront highlights">
+                <span class="hero-metric"><strong id="hero-product-count">--</strong> Curated Items</span>
+                <span class="hero-metric-dot" aria-hidden="true"></span>
+                <span class="hero-metric"><strong id="hero-currency-metric">BDT (৳)</strong> Display</span>
+                <span class="hero-metric-dot" aria-hidden="true"></span>
+                <span class="hero-metric"><strong id="hero-shipping-metric">Domestic BD</strong> Shipping</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Storefront overview">
+            <div class="hero-card-header">
+              <span class="hero-card-badge">Catalog &amp; Fulfillment</span>
+              <span id="catalog-source-pill" class="hero-card-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                Loading...
+              </span>
+            </div>
+            <div class="hero-card-grid">
+              <div class="hero-mini-tile">
+                <span class="hero-mini-label">Electronics</span>
+                <span class="hero-mini-value">Storage &amp; Displays</span>
+              </div>
+              <div class="hero-mini-tile">
+                <span class="hero-mini-label">Jewelry</span>
+                <span class="hero-mini-value">Gold &amp; Silver Craft</span>
+              </div>
+              <div class="hero-mini-tile">
+                <span class="hero-mini-label">Clothing</span>
+                <span class="hero-mini-value">Men's &amp; Women's</span>
+              </div>
+              <div class="hero-mini-tile">
+                <span class="hero-mini-label">Shipping</span>
+                <span class="hero-mini-value">BD Local &amp; Intl Air</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Marketplace Value Strip & Curated Discovery -->
+      <section class="marketplace-benefits-section" aria-label="Storefront capabilities">
+        <div class="container">
+          <div class="marketplace-benefits-grid">
+            <div class="benefit-tile">
+              <span class="benefit-title">Bangladesh &amp; Global Shipping</span>
+              <span class="benefit-sub">BDT domestic courier zones &amp; international USD air rates</span>
+            </div>
+            <div class="benefit-tile">
+              <span class="benefit-title">Demo Multi-Payment Support</span>
+              <span class="benefit-sub">COD, bKash, Nagad, Rocket, Visa &amp; Mastercard simulations</span>
+            </div>
+            <div class="benefit-tile">
+              <span class="benefit-title">Server-Verified Inventory</span>
+              <span class="benefit-sub">Authoritative stock locks &amp; atomic totals on checkout</span>
+            </div>
+            <div class="benefit-tile">
+              <span class="benefit-title">Trackable Customer Hub</span>
+              <span class="benefit-sub">Saved addresses, wishlist items, receipts &amp; live status</span>
+            </div>
+          </div>
+
+          <div id="category-showcase" class="category-showcase" hidden></div>
+
+          <div id="new-arrivals-section" class="new-arrivals-band" hidden>
+            <div class="catalog-header" style="margin-bottom: 1rem;">
+              <div>
+                <h2 class="section-title">New Arrivals</h2>
+                <p class="section-subtitle">Latest active products sorted by catalog publish date.</p>
+              </div>
+              <a href="#catalog-section" class="btn-link">Browse Full Catalog</a>
+            </div>
+            <div id="new-arrivals-grid" class="new-arrivals-grid"></div>
+          </div>
+
+          <div id="top-rated-section" class="new-arrivals-band" hidden>
+            <div class="catalog-header" style="margin-bottom: 1rem;">
+              <div>
+                <h2 class="section-title">Top Rated Picks</h2>
+                <p class="section-subtitle">Highest rated items based on real verified catalog ratings.</p>
+              </div>
+              <a href="#catalog-section" class="btn-link">View All Items</a>
+            </div>
+            <div id="top-rated-grid" class="new-arrivals-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog Controls & Product Grid -->
+      <section id="catalog-section" class="catalog-section" aria-labelledby="catalog-heading">
+        <div class="container">
+          <div class="catalog-header">
+            <div>
+              <h2 id="catalog-heading" class="section-title">Product Catalog</h2>
+              <p class="section-subtitle">Browse dynamic categories or refine with live keyword search.</p>
+            </div>
+
+            <div class="catalog-meta-controls">
+              <p id="results-count" class="results-count" aria-live="polite">Loading catalog...</p>
+              <div class="sort-control">
+                <label for="sort-select" class="sort-label">Sort</label>
+                <select id="sort-select" class="sort-select">
+                  <option value="featured">Featured</option>
+                  <option value="newest">Newest Arrivals</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating-desc">Highest Rated</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Controls (Hydrated dynamically) -->
+          <div class="filter-bar">
+            <div class="category-filters" id="category-filters" role="group" aria-label="Filter products by category">
+              <button type="button" class="filter-chip is-active" data-category="all" aria-pressed="true">
+                All Products
+              </button>
+              <button type="button" class="filter-chip" data-category="electronics" aria-pressed="false">
+                Electronics
+              </button>
+              <button type="button" class="filter-chip" data-category="jewelry" aria-pressed="false">
+                Jewelry
+              </button>
+              <button type="button" class="filter-chip" data-category="mens-clothing" aria-pressed="false">
+                Men's Clothing
+              </button>
+              <button type="button" class="filter-chip" data-category="womens-clothing" aria-pressed="false">
+                Women's Clothing
+              </button>
+            </div>
+
+            <div id="active-filter-bar" class="active-filter-bar" hidden>
+              <span id="active-filter-summary" class="active-filter-summary"></span>
+              <button type="button" id="reset-filters-btn" class="btn-link">Reset all</button>
+            </div>
+          </div>
+
+          <!-- Loading Skeleton State -->
+          <div id="loading-grid" class="product-grid skeleton-grid" aria-label="Loading products">
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+            <div class="skeleton-card" aria-hidden="true"></div>
+          </div>
+
+          <!-- Error or Empty State -->
+          <div id="catalog-state" class="catalog-state" role="status" hidden>
+            <div id="catalog-state-icon" class="catalog-state-icon" aria-hidden="true"></div>
+            <h3 id="catalog-state-title" class="catalog-state-title"></h3>
+            <p id="catalog-state-message" class="catalog-state-message"></p>
+            <button type="button" id="catalog-state-action" class="btn btn-primary"></button>
+          </div>
+
+          <!-- Dynamic Product Catalog Grid -->
+          <div id="product-grid" class="product-grid" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Storefront Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-logo">AromaByte</p>
+          <p class="footer-copy">
+            DATHEON Full Stack Web Development Internship — Task 4 Full-Stack E-Commerce Platform.
+          </p>
+          <nav class="footer-nav" aria-label="Storefront links">
+            <a href="./index.html">Storefront</a>
+            <a href="./checkout.html">Demo Checkout</a>
+            <a href="./account.html">My Account</a>
+            <a href="./orders.html">My Orders</a>
+            <a href="./auth.html#login">Customer Sign In</a>
+            <a href="./auth.html?next=./admin.html#login">Admin Portal</a>
+          </nav>
+        </div>
+        <div class="footer-details">
+          <p class="footer-note">
+            <strong>Demo &amp; Preview Pricing:</strong> Display prices convert from canonical BDT base poisha; authoritative server totals apply at checkout.
+          </p>
+          <p class="footer-api">
+            Powered by Supabase PostgreSQL architecture &amp; demo catalog fallback.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Cart Drawer Backdrop -->
+  <div id="cart-backdrop" class="overlay-backdrop" hidden></div>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    aria-hidden="true"
+    tabindex="-1"
+    hidden
+  >
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-heading">
+        <h2 id="cart-drawer-title" class="cart-drawer-title">Shopping Cart</h2>
+        <span id="cart-drawer-count" class="cart-drawer-count">0 items</span>
+      </div>
+      <button type="button" id="cart-close-btn" class="icon-btn" aria-label="Close shopping cart">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="shipping-progress" class="shipping-progress" hidden>
+      <p id="shipping-progress-text" class="shipping-progress-text"></p>
+      <div class="shipping-progress-track" aria-hidden="true">
+        <div id="shipping-progress-fill" class="shipping-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div id="cart-empty-state" class="cart-empty-state">
+        <div class="cart-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M16 17V14C16 9.58172 19.5817 6 24 6C28.4183 6 32 9.58172 32 14V17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M10.5 17H37.5L39.5 39C39.67 40.91 38.17 42.5 36.25 42.5H11.75C9.83 42.5 8.33 40.91 8.5 39L10.5 17Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="cart-empty-title">Your cart is empty</h3>
+        <p class="cart-empty-text">Explore our curated catalog and add items to calculate estimated shipping and totals.</p>
+        <button type="button" id="cart-continue-btn" class="btn btn-primary">Continue Shopping</button>
+      </div>
+
+      <ul id="cart-items-list" class="cart-items-list" aria-label="Items in your shopping cart" hidden></ul>
+    </div>
+
+    <div id="cart-footer" class="cart-drawer-footer" hidden>
+      <dl class="cart-totals">
+        <div class="cart-total-row">
+          <dt>Subtotal</dt>
+          <dd id="cart-subtotal">৳0.00</dd>
+        </div>
+        <div class="cart-total-row">
+          <dt id="cart-tax-label">Estimated Tax</dt>
+          <dd id="cart-tax">৳0.00</dd>
+        </div>
+        <div class="cart-total-row">
+          <dt id="cart-shipping-label">Estimated Shipping</dt>
+          <dd id="cart-shipping">৳0.00</dd>
+        </div>
+        <div class="cart-total-row is-grand">
+          <dt>Estimated Total</dt>
+          <dd id="cart-grand-total">৳0.00</dd>
+        </div>
+      </dl>
+
+      <div class="cart-footer-actions">
+        <button type="button" id="checkout-open-btn" class="btn btn-primary btn-block">
+          Proceed to Checkout
+        </button>
+        <button type="button" id="cart-clear-btn" class="btn btn-ghost btn-block">
+          Clear Cart
+        </button>
+      </div>
+
+      <p id="cart-sim-note" class="sim-disclaimer">Preview Estimate — Authoritative totals verified at checkout</p>
+    </div>
+  </aside>
+
+  <!-- Checkout Preview Modal Backdrop -->
+  <div id="modal-backdrop" class="overlay-backdrop overlay-backdrop-modal" hidden></div>
+
+  <!-- Checkout Preview Modal (Full server checkout connects in Phase 4) -->
+  <div
+    id="checkout-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-modal-title"
+    aria-hidden="true"
+    tabindex="-1"
+    hidden
+  >
+    <div class="modal-surface checkout-surface">
+      <div class="modal-header">
+        <div>
+          <span class="sim-badge">Simulation Mode — No Real Money Transferred.</span>
+          <h2 id="checkout-modal-title" class="modal-title">Checkout Preview</h2>
+        </div>
+        <button type="button" id="checkout-close-btn" class="icon-btn" aria-label="Close checkout dialog">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Review Stage -->
+      <div id="checkout-review-view" class="checkout-view">
+        <div class="checkout-items-wrap">
+          <h3 class="checkout-subheading">Items in Order (<span id="checkout-item-count">0</span>)</h3>
+          <ul id="checkout-items-list" class="checkout-items-list"></ul>
+        </div>
+
+        <dl class="checkout-totals">
+          <div class="cart-total-row">
+            <dt>Subtotal</dt>
+            <dd id="checkout-subtotal">৳0.00</dd>
+          </div>
+          <div class="cart-total-row">
+            <dt id="checkout-tax-label">Estimated Tax</dt>
+            <dd id="checkout-tax">৳0.00</dd>
+          </div>
+          <div class="cart-total-row">
+            <dt id="checkout-shipping-label">Estimated Shipping</dt>
+            <dd id="checkout-shipping">৳0.00</dd>
+          </div>
+          <div class="cart-total-row is-grand">
+            <dt>Estimated Total</dt>
+            <dd id="checkout-grand-total">৳0.00</dd>
+          </div>
+        </dl>
+
+        <div class="checkout-notice" role="note">
+          <strong>Preview Notice:</strong> No real payment details are collected or processed here. Authoritative server-side Cash on Delivery &amp; verified payment gateways activate in later phases.
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="checkout-back-btn" class="btn btn-secondary">Back to Cart</button>
+          <button type="button" id="checkout-confirm-btn" class="btn btn-primary">Confirm Preview Order</button>
+        </div>
+      </div>
+
+      <!-- Confirmed Stage -->
+      <div id="checkout-success-view" class="checkout-view checkout-success-view" hidden>
+        <div class="success-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" fill="#DCFCE7" />
+            <path d="M11.5 18.5L15.8 22.8L24.8 13.8" stroke="#15803D" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="success-title">Preview Order Recorded!</h3>
+        <p class="success-subtitle">Thank you for testing AromaByte. Your preview cart has been reset.</p>
+
+        <div class="order-receipt-card">
+          <div class="receipt-row">
+            <span>Preview Reference</span>
+            <strong id="checkout-order-number" class="order-number-code">AB-000000-0000</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Order Items</span>
+            <strong id="checkout-confirmed-items">0 units</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Estimated Total</span>
+            <strong id="checkout-confirmed-total">৳0.00</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Payment Status</span>
+            <strong>Simulation Mode — No Real Money Transferred.</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions is-centered">
+          <button type="button" id="checkout-return-btn" class="btn btn-primary">Return to Storefront</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Details Quick-View Modal -->
+  <div
+    id="product-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="product-modal-title"
+    aria-hidden="true"
+    tabindex="-1"
+    hidden
+  >
+    <div class="modal-surface product-modal-surface">
+      <button type="button" id="product-modal-close-btn" class="icon-btn product-modal-close" aria-label="Close product details">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="product-modal-layout">
+        <div class="product-modal-media">
+          <img id="product-modal-image" src="./assets/images/placeholder-product.svg" alt="" />
+        </div>
+        <div class="product-modal-details">
+          <div class="product-card-meta-row">
+            <span id="product-modal-category" class="category-badge"></span>
+            <span id="product-modal-stock" class="stock-pill is-in-stock">In Stock</span>
+          </div>
+          <h2 id="product-modal-title" class="product-modal-title"></h2>
+          <div id="product-modal-rating" class="product-rating"></div>
+          <p id="product-modal-price" class="product-modal-price"></p>
+          <p id="product-modal-description" class="product-modal-description"></p>
+          <div class="product-modal-actions">
+            <button type="button" id="product-modal-add-btn" class="btn btn-primary btn-block">Add to Cart</button>
+            <a id="product-modal-detail-link" href="./product.html" class="btn btn-secondary btn-block">View Full Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Region -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

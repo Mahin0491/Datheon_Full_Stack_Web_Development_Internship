@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" rx="16" fill="#F5F2EC" />
+  <rect x="64" y="56" width="112" height="128" rx="12" fill="#FFFFFF" stroke="#E2DDD5" stroke-width="2" />
+  <circle cx="98" cy="94" r="12" fill="#E7E1D8" />
+  <path d="M78 156L108 120L128 140L146 116L164 156H78Z" fill="#D6CFC4" />
+  <text x="120" y="175" text-anchor="middle" fill="#78716C" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">IMAGE UNAVAILABLE</text>
+</svg>

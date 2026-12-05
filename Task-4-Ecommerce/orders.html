@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AromaByte Customer Orders, Payment History, Receipts, Tracking Timeline & Admin Demo COD Collection." />
+  <title>Orders &amp; Demo Receipts | AromaByte</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/checkout-orders.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <div class="announcement-bar" role="note">
+      <div class="container announcement-inner">
+        <span class="announcement-pill">Orders &amp; Demo Ledger</span>
+        <p class="announcement-text">Simulation Mode — No Real Money Transferred. All transactions and COD records are demo-only.</p>
+      </div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a id="orders-brand-link" href="./index.html" class="brand" aria-label="AromaByte storefront">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="#18181B" />
+              <path d="M12 15C12 11.4101 14.6863 8.5 18 8.5C21.3137 8.5 24 11.4101 24 15" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M9.5 15H26.5L24.9 27.2C24.72 28.5 23.62 29.5 22.3 29.5H13.7C12.38 29.5 11.28 28.5 11.1 27.2L9.5 15Z" fill="#FAF8F5" />
+              <path d="M14.5 22.5L18 17.5L21.5 22.5" stroke="#B8421B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15.8 21H20.2" stroke="#B8421B" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">AromaByte</span>
+            <span class="brand-tagline">Curated Goods</span>
+          </span>
+        </a>
+
+        <div class="header-actions header-actions-end">
+          <a id="orders-store-link" href="./index.html" class="header-auth-link">Storefront</a>
+          <a id="orders-checkout-link" href="./checkout.html" class="header-auth-link">Checkout</a>
+          <a id="orders-account-link" href="./account.html" class="header-auth-link">Account</a>
+          <a id="orders-admin-link" href="./admin.html" class="header-auth-link" hidden>Admin</a>
+          <div class="header-auth">
+            <a id="orders-signin-link" class="header-auth-link" href="./auth.html?next=./orders.html#login" hidden>Sign In</a>
+            <button type="button" id="orders-signout-btn" class="header-logout-btn" hidden>Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="orders-page-main">
+      <div class="container">
+        <div class="page-intro-row">
+          <div>
+            <span class="sim-badge">Simulation Mode — No Real Money Transferred.</span>
+            <h1 class="page-title">Orders, Tracking &amp; Demo Receipts</h1>
+            <p class="page-subtitle">
+              Inspect order items, delivery timelines, simulated payment transactions, and DEMO receipts.
+            </p>
+          </div>
+          <div class="inline-controls">
+            <span id="orders-user-role-badge" class="section-step-tag" hidden>Customer Account</span>
+          </div>
+        </div>
+
+        <div class="sim-notice-banner" role="note">
+          <div>
+            <strong>Simulation Mode — No Real Money Transferred.</strong>
+            All bKash, Nagad, Rocket, Visa, Mastercard, and COD payment records shown here are strictly demo simulations.
+          </div>
+        </div>
+
+        <div id="orders-status-box" class="panel-card" role="status" hidden></div>
+        <div id="orders-feedback" class="auth-banner is-error" role="alert" hidden></div>
+
+        <!-- Tabs (Customer View always visible when authenticated; Admin COD tab visible strictly to role = 'admin') -->
+        <div id="orders-workspace" hidden>
+          <div id="orders-tabs" class="orders-tabs" role="tablist" aria-label="Order workspace views">
+            <button type="button" id="tab-customer-orders" class="orders-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-customer-orders" data-orders-tab="customer">
+              My Orders &amp; Receipts
+            </button>
+            <button type="button" id="tab-admin-cod" class="orders-tab-btn" role="tab" aria-selected="false" aria-controls="panel-admin-cod" data-orders-tab="admin" hidden>
+              Admin Demo COD Collection
+            </button>
+          </div>
+
+          <!-- Customer Orders Panel -->
+          <section id="panel-customer-orders" role="tabpanel" aria-labelledby="tab-customer-orders">
+            <div class="filter-bar" style="margin-bottom: 1rem;">
+              <div id="orders-filter-chips" class="category-filters" role="group" aria-label="Filter customer orders">
+                <button type="button" class="filter-chip is-active" data-order-filter="all" aria-pressed="true">All Orders</button>
+                <button type="button" class="filter-chip" data-order-filter="pending_payment" aria-pressed="false">Awaiting Demo Payment</button>
+                <button type="button" class="filter-chip" data-order-filter="paid" aria-pressed="false">Paid (Demo)</button>
+                <button type="button" class="filter-chip" data-order-filter="cod_pending" aria-pressed="false">Uncollected COD</button>
+                <button type="button" class="filter-chip" data-order-filter="cancelled" aria-pressed="false">Cancelled</button>
+              </div>
+            </div>
+
+            <div class="orders-layout">
+              <div class="panel-card">
+                <div class="section-card-head">
+                  <h2 class="section-card-title">Order History (<span id="customer-orders-count">0</span>)</h2>
+                  <button type="button" id="refresh-orders-btn" class="btn-link">Refresh</button>
+                </div>
+                <div id="customer-orders-list" class="order-list-card"></div>
+              </div>
+
+              <div id="customer-order-detail" class="panel-card">
+                <p class="choice-card-meta">Select an order from the list to inspect items, tracking timeline, payment ledger, and simulated receipt.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Authorized Admin Demo COD Collection Panel -->
+          <section id="panel-admin-cod" role="tabpanel" aria-labelledby="tab-admin-cod" hidden>
+            <div class="panel-card" style="margin-bottom: 1.25rem;">
+              <div class="section-card-head">
+                <h2 class="section-card-title">Admin Simulated COD Collection</h2>
+                <div class="inline-controls">
+                  <span class="sim-badge">Simulation Mode — No Real Money Transferred.</span>
+                  <a id="orders-full-admin-link" href="./admin.html" class="btn btn-primary">Open Full Admin Dashboard</a>
+                </div>
+              </div>
+              <p class="choice-card-meta" style="margin: 0 0 0.85rem;">
+                Authorized admins can progress COD order delivery statuses and simulate COD payment collection once delivered. Every action appends an immutable <code>DEMO-CODCOL-*</code> ledger record and admin audit entry.
+              </p>
+              <div class="category-filters" id="admin-order-filters" role="group" aria-label="Admin order filters">
+                <button type="button" class="filter-chip is-active" data-admin-filter="cod_uncollected" aria-pressed="true">Uncollected COD Orders</button>
+                <button type="button" class="filter-chip" data-admin-filter="cod_all" aria-pressed="false">All COD Orders</button>
+                <button type="button" class="filter-chip" data-admin-filter="all" aria-pressed="false">All Store Orders</button>
+              </div>
+            </div>
+
+            <div id="admin-orders-list" class="orders-stack"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-logo">AromaByte</p>
+          <p class="footer-copy">DATHEON Internship — Customer Orders &amp; Demo Payment History.</p>
+        </div>
+        <div class="footer-details">
+          <p class="footer-note"><strong>Simulation Notice:</strong> Simulation Mode — No Real Money Transferred.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Shared Provider-Inspired Demo Payment Simulator Modal -->
+  <div id="demo-payment-backdrop" class="overlay-backdrop overlay-backdrop-modal" hidden></div>
+  <div
+    id="demo-payment-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demo-gateway-title"
+    aria-hidden="true"
+    tabindex="-1"
+    hidden
+  >
+    <div class="modal-surface demo-gateway-surface">
+      <div id="demo-gateway-banner" class="demo-gateway-banner">
+        <div>
+          <span id="demo-gateway-badge" class="sim-badge" style="margin-bottom: 0.35rem; background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.35);">Simulation Mode — No Real Money Transferred.</span>
+          <h2 id="demo-gateway-title" class="demo-gateway-title">Simulated Payment Provider</h2>
+        </div>
+        <button type="button" id="demo-gateway-close-btn" class="icon-btn" aria-label="Cancel simulated payment" style="background: rgba(255,255,255,0.16); color: #fff;">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="demo-gateway-body">
+        <div class="demo-gateway-amount-box">
+          <div>
+            <span class="summary-item-sub">Order <strong id="demo-gateway-order-number">--</strong></span>
+            <span class="summary-item-sub">Ref: <span id="demo-gateway-tx-ref" class="mono-ref">--</span></span>
+          </div>
+          <strong id="demo-gateway-amount" class="demo-gateway-amount">--</strong>
+        </div>
+
+        <p id="demo-gateway-instructions" class="choice-card-meta" style="margin: 0;"></p>
+
+        <label id="demo-gateway-credential-box" class="demo-credential-guard" hidden>
+          <input type="checkbox" id="demo-card-confirm-checkbox" checked />
+          <span id="demo-card-confirm-label"></span>
+        </label>
+
+        <div id="demo-gateway-error" class="auth-banner is-error" role="alert" hidden></div>
+
+        <div class="demo-action-stack">
+          <button type="button" id="demo-pay-success-btn" class="btn btn-primary btn-block">Simulate Payment Success</button>
+          <button type="button" id="demo-pay-fail-btn" class="btn-danger-outline">Simulate Payment Failure</button>
+          <button type="button" id="demo-pay-cancel-btn" class="btn btn-secondary btn-block">Cancel Payment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./js/orders-page.js"></script>
+</body>
+</html>

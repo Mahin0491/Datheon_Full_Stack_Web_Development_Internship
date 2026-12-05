@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AromaByte Demo Checkout — Shipping quote and simulated Bangladesh & International payment methods." />
+  <title>Demo Checkout | AromaByte</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/checkout-orders.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <div class="announcement-bar" role="note">
+      <div class="container announcement-inner">
+        <span class="announcement-pill">Demo Checkout</span>
+        <p class="announcement-text">Simulation Mode — No Real Money Transferred. All orders and payment screens are simulated.</p>
+      </div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a id="checkout-brand-link" href="./index.html" class="brand" aria-label="AromaByte storefront">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="#18181B" />
+              <path d="M12 15C12 11.4101 14.6863 8.5 18 8.5C21.3137 8.5 24 11.4101 24 15" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M9.5 15H26.5L24.9 27.2C24.72 28.5 23.62 29.5 22.3 29.5H13.7C12.38 29.5 11.28 28.5 11.1 27.2L9.5 15Z" fill="#FAF8F5" />
+              <path d="M14.5 22.5L18 17.5L21.5 22.5" stroke="#B8421B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15.8 21H20.2" stroke="#B8421B" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">AromaByte</span>
+            <span class="brand-tagline">Curated Goods</span>
+          </span>
+        </a>
+
+        <div class="header-actions header-actions-end">
+          <a id="checkout-store-link" href="./index.html" class="header-auth-link">Storefront</a>
+          <a id="checkout-orders-nav-link" href="./orders.html" class="header-auth-link">My Orders</a>
+          <a id="checkout-account-link" href="./account.html" class="header-auth-link">Account</a>
+          <a id="checkout-admin-link" href="./admin.html" class="header-auth-link" hidden>Admin</a>
+          <div id="checkout-auth-slot" class="header-auth">
+            <a id="checkout-signin-nav-link" class="header-auth-link" href="./auth.html?next=./checkout.html#login" hidden>Sign In</a>
+            <button type="button" id="checkout-signout-btn" class="header-logout-btn" hidden>Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="checkout-page-main">
+      <div class="container">
+        <div class="page-intro-row">
+          <div>
+            <span class="sim-badge">Simulation Mode — No Real Money Transferred.</span>
+            <h1 class="page-title">Demo Multi-Payment Checkout</h1>
+            <p class="page-subtitle">
+              Server-verified pricing and stock reservation paired with simulated Bangladesh (BDT) and International (USD) payment workflows.
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-notice-banner" role="note">
+          <div>
+            <strong>Simulation Mode — No Real Money Transferred.</strong>
+            No real payment credentials, card numbers, CVVs, or live gateway API calls are collected or transmitted.
+          </div>
+        </div>
+
+        <div id="checkout-status-box" class="panel-card" role="status" hidden></div>
+        <div id="checkout-feedback-banner" class="auth-banner is-error" role="alert" hidden></div>
+
+        <!-- Active Checkout Form Grid -->
+        <div id="checkout-workspace" class="checkout-grid" hidden>
+          <div class="checkout-steps-stack">
+            <!-- 1. Shipping Address -->
+            <section class="panel-card" aria-labelledby="checkout-address-heading">
+              <div class="section-card-head">
+                <h2 id="checkout-address-heading" class="section-card-title">1. Shipping Destination</h2>
+                <button type="button" id="toggle-new-address-btn" class="btn-link">Add New Address</button>
+              </div>
+
+              <div id="address-list" class="option-grid"></div>
+
+              <form id="new-address-form" class="address-form-grid" novalidate hidden>
+                <div class="field-group">
+                  <label for="addr-label">Address Label</label>
+                  <input type="text" id="addr-label" class="field-control" maxlength="50" placeholder="Home / Office" value="Home" />
+                </div>
+                <div class="field-group">
+                  <label for="addr-recipient">Recipient Full Name</label>
+                  <input type="text" id="addr-recipient" class="field-control" maxlength="120" required placeholder="e.g. Ayesha Rahman" />
+                </div>
+                <div class="field-group">
+                  <label for="addr-phone">Contact Phone</label>
+                  <input type="tel" id="addr-phone" class="field-control" maxlength="30" required placeholder="+8801700000000" />
+                </div>
+                <div class="field-group">
+                  <label for="addr-country">Country</label>
+                  <select id="addr-country" class="field-control"></select>
+                </div>
+                <div class="field-group is-full">
+                  <label for="addr-line1">Street Address</label>
+                  <input type="text" id="addr-line1" class="field-control" maxlength="240" required placeholder="House, Road, Block" />
+                </div>
+                <div class="field-group">
+                  <label for="addr-area">Area / State (optional)</label>
+                  <input type="text" id="addr-area" class="field-control" maxlength="120" placeholder="Dhanmondi / Downtown" />
+                </div>
+                <div class="field-group">
+                  <label for="addr-city">City</label>
+                  <input type="text" id="addr-city" class="field-control" maxlength="80" required placeholder="Dhaka / New York" />
+                </div>
+                <div class="field-group">
+                  <label for="addr-postal">Postal Code</label>
+                  <input type="text" id="addr-postal" class="field-control" maxlength="20" required placeholder="1209" />
+                </div>
+                <div class="field-group is-full">
+                  <div class="inline-controls">
+                    <button type="submit" id="save-address-btn" class="btn btn-primary">Save Address</button>
+                    <button type="button" id="cancel-address-btn" class="btn btn-secondary">Cancel</button>
+                  </div>
+                </div>
+              </form>
+            </section>
+
+            <!-- 2. Shipping Method -->
+            <section class="panel-card" aria-labelledby="checkout-shipping-heading">
+              <div class="section-card-head">
+                <h2 id="checkout-shipping-heading" class="section-card-title">2. Delivery &amp; Currency</h2>
+                <span id="checkout-zone-badge" class="section-step-tag">Resolving zone...</span>
+              </div>
+              <div id="shipping-method-list" class="option-grid"></div>
+            </section>
+
+            <!-- 3. Demo Payment Method Selection -->
+            <section class="panel-card" aria-labelledby="checkout-payment-heading">
+              <div class="section-card-head">
+                <h2 id="checkout-payment-heading" class="section-card-title">3. Simulated Payment Method</h2>
+                <span class="sim-badge">Simulation Mode — No Real Money Transferred.</span>
+              </div>
+              <p id="payment-region-note" class="choice-card-meta" style="margin: 0 0 0.85rem;"></p>
+              <div id="payment-method-list" class="payment-option-grid"></div>
+
+              <div class="field-group" style="margin-top: 1rem;">
+                <label for="checkout-customer-note">Delivery / Order Note (optional)</label>
+                <input type="text" id="checkout-customer-note" class="field-control" maxlength="500" placeholder="Instructions for demo courier" />
+              </div>
+            </section>
+          </div>
+
+          <!-- Sticky Authoritative Summary -->
+          <aside class="panel-card checkout-summary-card" aria-labelledby="summary-heading">
+            <div class="section-card-head">
+              <h2 id="summary-heading" class="section-card-title">Order Summary</h2>
+              <span id="summary-currency-tag" class="section-step-tag">BDT</span>
+            </div>
+
+            <ul id="summary-items-list" class="summary-items-list"></ul>
+
+            <dl class="checkout-totals">
+              <div class="cart-total-row">
+                <dt>Subtotal</dt>
+                <dd id="summary-subtotal">--</dd>
+              </div>
+              <div class="cart-total-row">
+                <dt id="summary-tax-label">Estimated Tax</dt>
+                <dd id="summary-tax">--</dd>
+              </div>
+              <div class="cart-total-row">
+                <dt id="summary-shipping-label">Shipping</dt>
+                <dd id="summary-shipping">--</dd>
+              </div>
+              <div id="checkout-discount-row" class="cart-total-row" hidden>
+                <dt>Discount</dt>
+                <dd id="summary-discount">--</dd>
+              </div>
+              <div class="cart-total-row is-grand">
+                <dt>Authoritative Total</dt>
+                <dd id="summary-total">--</dd>
+              </div>
+            </dl>
+
+            <p id="summary-eta-note" class="choice-card-meta" style="margin: 0.5rem 0 0.85rem;"></p>
+
+            <div id="checkout-submit-error" class="auth-banner is-error" role="alert" hidden style="margin-bottom: 0.85rem;"></div>
+
+            <button type="button" id="place-order-btn" class="btn btn-primary btn-block">
+              Place Demo Order
+            </button>
+            <p class="choice-card-meta" style="margin: 0.75rem 0 0; text-align: center;">
+              Simulation Mode — No Real Money Transferred.
+            </p>
+          </aside>
+        </div>
+
+        <!-- Pending / Failed / Cancelled Retry State -->
+        <section id="checkout-retry-section" class="panel-card" hidden>
+          <div class="section-card-head">
+            <h2 id="retry-title" class="section-card-title">Demo Payment Incomplete</h2>
+            <span class="sim-badge">Simulation Mode — No Real Money Transferred.</span>
+          </div>
+          <p id="retry-message" class="page-subtitle" style="margin-bottom: 1rem;"></p>
+          <div id="retry-receipt-slot"></div>
+          <div class="inline-controls" style="margin-top: 1.1rem;">
+            <select id="retry-payment-channel-select" class="field-control" aria-label="Choose simulated payment method to retry" style="width: auto;"></select>
+            <button type="button" id="retry-demo-payment-btn" class="btn btn-primary">Retry Demo Payment</button>
+            <button type="button" id="cancel-pending-order-btn" class="btn btn-secondary">Cancel Order &amp; Restore Stock</button>
+            <a id="retry-view-orders-link" href="./orders.html" class="btn btn-ghost">View in My Orders</a>
+          </div>
+        </section>
+
+        <!-- Final Confirmed / Simulated Receipt State -->
+        <section id="checkout-receipt-section" class="panel-card" hidden>
+          <div class="section-card-head">
+            <h2 id="receipt-heading" class="section-card-title">Simulated Receipt &amp; Order Recorded</h2>
+            <span class="sim-badge">Simulation Mode — No Real Money Transferred.</span>
+          </div>
+          <p id="receipt-subtitle" class="page-subtitle" style="margin-bottom: 1rem;"></p>
+          <div id="checkout-receipt-slot"></div>
+          <div class="inline-controls" style="margin-top: 1.25rem;">
+            <a id="receipt-orders-link" href="./orders.html" class="btn btn-primary">View Order History &amp; Timeline</a>
+            <a id="receipt-store-link" href="./index.html" class="btn btn-secondary">Continue Shopping</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-logo">AromaByte</p>
+          <p class="footer-copy">DATHEON Internship — Demo Multi-Payment Checkout.</p>
+        </div>
+        <div class="footer-details">
+          <p class="footer-note"><strong>Simulation Notice:</strong> Simulation Mode — No Real Money Transferred.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Provider-Inspired Demo Payment Simulator Modal -->
+  <div id="demo-payment-backdrop" class="overlay-backdrop overlay-backdrop-modal" hidden></div>
+  <div
+    id="demo-payment-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demo-gateway-title"
+    aria-hidden="true"
+    tabindex="-1"
+    hidden
+  >
+    <div class="modal-surface demo-gateway-surface">
+      <div id="demo-gateway-banner" class="demo-gateway-banner">
+        <div>
+          <span id="demo-gateway-badge" class="sim-badge" style="margin-bottom: 0.35rem; background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.35);">Simulation Mode — No Real Money Transferred.</span>
+          <h2 id="demo-gateway-title" class="demo-gateway-title">Simulated Payment Provider</h2>
+        </div>
+        <button type="button" id="demo-gateway-close-btn" class="icon-btn" aria-label="Cancel simulated payment" style="background: rgba(255,255,255,0.16); color: #fff;">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="demo-gateway-body">
+        <div class="demo-gateway-amount-box">
+          <div>
+            <span class="summary-item-sub">Order <strong id="demo-gateway-order-number">--</strong></span>
+            <span class="summary-item-sub">Ref: <span id="demo-gateway-tx-ref" class="mono-ref">--</span></span>
+          </div>
+          <strong id="demo-gateway-amount" class="demo-gateway-amount">--</strong>
+        </div>
+
+        <p id="demo-gateway-instructions" class="choice-card-meta" style="margin: 0;"></p>
+
+        <label id="demo-gateway-credential-box" class="demo-credential-guard" hidden>
+          <input type="checkbox" id="demo-card-confirm-checkbox" checked />
+          <span id="demo-card-confirm-label"></span>
+        </label>
+
+        <div id="demo-gateway-error" class="auth-banner is-error" role="alert" hidden></div>
+
+        <div class="demo-action-stack">
+          <button type="button" id="demo-pay-success-btn" class="btn btn-primary btn-block">Simulate Payment Success</button>
+          <button type="button" id="demo-pay-fail-btn" class="btn-danger-outline">Simulate Payment Failure</button>
+          <button type="button" id="demo-pay-cancel-btn" class="btn btn-secondary btn-block">Cancel Payment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./js/checkout-page.js"></script>
+</body>
+</html>

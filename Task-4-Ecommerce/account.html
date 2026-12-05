@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AromaByte Customer Account — Manage profile, saved addresses, wishlist items, and orders." />
+  <title>My Account | AromaByte</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <link rel="stylesheet" href="./css/checkout-orders.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <div class="announcement-bar" role="note">
+      <div class="container announcement-inner">
+        <span class="announcement-pill">Customer Hub</span>
+        <p class="announcement-text">Manage your AromaByte profile, shipping addresses, saved wishlist, and demo order history.</p>
+      </div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a id="account-brand-link" href="./index.html" class="brand" aria-label="AromaByte storefront">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="#18181B" />
+              <path d="M12 15C12 11.4101 14.6863 8.5 18 8.5C21.3137 8.5 24 11.4101 24 15" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M9.5 15H26.5L24.9 27.2C24.72 28.5 23.62 29.5 22.3 29.5H13.7C12.38 29.5 11.28 28.5 11.1 27.2L9.5 15Z" fill="#FAF8F5" />
+              <path d="M14.5 22.5L18 17.5L21.5 22.5" stroke="#B8421B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M15.8 21H20.2" stroke="#B8421B" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">AromaByte</span>
+            <span class="brand-tagline">Curated Goods</span>
+          </span>
+        </a>
+
+        <div class="header-actions header-actions-end">
+          <a id="account-store-link" href="./index.html" class="header-auth-link">Storefront</a>
+          <a id="account-orders-link" href="./orders.html" class="header-auth-link">My Orders</a>
+          <a id="account-checkout-link" href="./checkout.html" class="header-auth-link">Checkout</a>
+          <a id="account-admin-link" href="./admin.html" class="header-auth-link" hidden>Admin Dashboard</a>
+          <div class="header-auth">
+            <a id="account-signin-link" class="header-auth-link" href="./auth.html?next=./account.html#login" hidden>Sign In</a>
+            <button type="button" id="account-signout-btn" class="header-logout-btn" hidden>Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="orders-page-main">
+      <div class="container">
+        <div class="page-intro-row">
+          <div>
+            <span class="section-step-tag" id="account-role-badge">Customer Account</span>
+            <h1 class="page-title">My Account</h1>
+            <p class="page-subtitle">
+              Update contact preferences, manage domestic Bangladesh and international addresses, review your wishlist, and jump straight to orders.
+            </p>
+          </div>
+          <div class="inline-controls">
+            <a id="account-quick-admin-btn" href="./admin.html" class="btn btn-primary" hidden>Open Admin Dashboard</a>
+            <a id="account-quick-orders-btn" href="./orders.html" class="btn btn-secondary">All Orders &amp; Receipts</a>
+          </div>
+        </div>
+
+        <div id="account-status-box" class="panel-card" role="status" hidden></div>
+        <div id="account-feedback" class="auth-banner" role="alert" hidden></div>
+
+        <div id="account-workspace" hidden>
+          <div id="account-tabs" class="orders-tabs" role="tablist" aria-label="Account sections">
+            <button type="button" id="tab-account-profile" class="orders-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-account-profile" data-account-tab="profile">
+              Profile &amp; Overview
+            </button>
+            <button type="button" id="tab-account-addresses" class="orders-tab-btn" role="tab" aria-selected="false" aria-controls="panel-account-addresses" data-account-tab="addresses">
+              Saved Addresses (<span id="account-addr-count">0</span>)
+            </button>
+            <button type="button" id="tab-account-wishlist" class="orders-tab-btn" role="tab" aria-selected="false" aria-controls="panel-account-wishlist" data-account-tab="wishlist">
+              Wishlist (<span id="account-wish-count">0</span>)
+            </button>
+            <button type="button" id="tab-account-orders" class="orders-tab-btn" role="tab" aria-selected="false" aria-controls="panel-account-orders" data-account-tab="orders">
+              Recent Orders &amp; Updates
+            </button>
+          </div>
+
+          <!-- 1. Profile & Overview -->
+          <section id="panel-account-profile" class="account-grid" role="tabpanel" aria-labelledby="tab-account-profile">
+            <div class="panel-card">
+              <div class="section-card-head">
+                <h2 class="section-card-title">Personal Information</h2>
+                <span class="section-step-tag" id="account-member-since">Member</span>
+              </div>
+
+              <form id="account-profile-form" class="address-form-grid" novalidate>
+                <div class="field-group is-full">
+                  <label for="profile-email">Registered Email</label>
+                  <input type="email" id="profile-email" class="field-control" readonly disabled />
+                </div>
+                <div class="field-group">
+                  <label for="profile-full-name">Full Name</label>
+                  <input type="text" id="profile-full-name" class="field-control" maxlength="120" required />
+                </div>
+                <div class="field-group">
+                  <label for="profile-phone">Contact Phone</label>
+                  <input type="tel" id="profile-phone" class="field-control" maxlength="30" placeholder="+8801700000000" />
+                </div>
+                <div class="field-group is-full">
+                  <button type="submit" id="profile-save-btn" class="btn btn-primary">Save Profile Changes</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <div class="section-card-head">
+                <h2 class="section-card-title">Account Summary</h2>
+              </div>
+              <div class="admin-kpi-grid account-kpi-grid">
+                <div class="kpi-card">
+                  <span class="kpi-label">Orders Placed</span>
+                  <strong id="overview-order-count" class="kpi-value">0</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Saved Addresses</span>
+                  <strong id="overview-addr-count" class="kpi-value">0</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Wishlist Items</span>
+                  <strong id="overview-wish-count" class="kpi-value">0</strong>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Notifications</span>
+                  <strong id="overview-notif-count" class="kpi-value">0</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Saved Addresses CRUD -->
+          <section id="panel-account-addresses" role="tabpanel" aria-labelledby="tab-account-addresses" hidden>
+            <div class="panel-card" style="margin-bottom: 1.25rem;">
+              <div class="section-card-head">
+                <h2 class="section-card-title">Shipping Address Book</h2>
+                <button type="button" id="account-add-addr-toggle" class="btn btn-primary">Add New Address</button>
+              </div>
+
+              <form id="account-address-form" class="address-form-grid" novalidate hidden style="margin-bottom: 1.25rem;">
+                <input type="hidden" id="acc-addr-id" value="" />
+                <div class="field-group">
+                  <label for="acc-addr-label">Address Label</label>
+                  <input type="text" id="acc-addr-label" class="field-control" maxlength="50" value="Home" required />
+                </div>
+                <div class="field-group">
+                  <label for="acc-addr-recipient">Recipient Full Name</label>
+                  <input type="text" id="acc-addr-recipient" class="field-control" maxlength="120" required />
+                </div>
+                <div class="field-group">
+                  <label for="acc-addr-phone">Contact Phone</label>
+                  <input type="tel" id="acc-addr-phone" class="field-control" maxlength="30" required />
+                </div>
+                <div class="field-group">
+                  <label for="acc-addr-country">Country</label>
+                  <select id="acc-addr-country" class="field-control"></select>
+                </div>
+                <div class="field-group is-full">
+                  <label for="acc-addr-line1">Street Address</label>
+                  <input type="text" id="acc-addr-line1" class="field-control" maxlength="240" required />
+                </div>
+                <div class="field-group">
+                  <label for="acc-addr-area">Area / State (optional)</label>
+                  <input type="text" id="acc-addr-area" class="field-control" maxlength="120" />
+                </div>
+                <div class="field-group">
+                  <label for="acc-addr-city">City</label>
+                  <input type="text" id="acc-addr-city" class="field-control" maxlength="80" required />
+                </div>
+                <div class="field-group">
+                  <label for="acc-addr-postal">Postal Code</label>
+                  <input type="text" id="acc-addr-postal" class="field-control" maxlength="20" required />
+                </div>
+                <div class="field-group is-full">
+                  <label class="inline-controls" style="cursor: pointer;">
+                    <input type="checkbox" id="acc-addr-default" checked />
+                    <span>Set as default shipping address</span>
+                  </label>
+                </div>
+                <div class="field-group is-full">
+                  <div class="inline-controls">
+                    <button type="submit" id="acc-addr-save-btn" class="btn btn-primary">Save Address</button>
+                    <button type="button" id="acc-addr-cancel-btn" class="btn btn-secondary">Cancel</button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="account-addresses-list" class="option-grid"></div>
+            </div>
+          </section>
+
+          <!-- 3. Wishlist -->
+          <section id="panel-account-wishlist" role="tabpanel" aria-labelledby="tab-account-wishlist" hidden>
+            <div class="panel-card">
+              <div class="section-card-head">
+                <h2 class="section-card-title">Saved Wishlist</h2>
+                <a id="wishlist-browse-link" href="./index.html" class="btn-link">Explore Catalog</a>
+              </div>
+              <div id="account-wishlist-grid" class="product-grid"></div>
+            </div>
+          </section>
+
+          <!-- 4. Recent Orders & Notifications -->
+          <section id="panel-account-orders" role="tabpanel" aria-labelledby="tab-account-orders" hidden>
+            <div class="account-grid">
+              <div class="panel-card">
+                <div class="section-card-head">
+                  <h2 class="section-card-title">Recent Orders</h2>
+                  <a id="recent-orders-full-link" href="./orders.html" class="btn-link">View Full Order Console</a>
+                </div>
+                <div id="account-recent-orders-list" class="orders-stack"></div>
+              </div>
+
+              <div class="panel-card">
+                <div class="section-card-head">
+                  <h2 class="section-card-title">Notifications</h2>
+                </div>
+                <div id="account-notifications-list" class="orders-stack"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p class="footer-logo">AromaByte</p>
+          <p class="footer-copy">DATHEON Internship — Customer Account &amp; Preference Hub.</p>
+        </div>
+        <div class="footer-details">
+          <p class="footer-note"><strong>Demo Safety:</strong> Customer accounts remain strictly customer-scoped via PostgreSQL RLS.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./js/account-page.js"></script>
+</body>
+</html>
